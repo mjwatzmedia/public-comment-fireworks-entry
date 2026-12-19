@@ -8,6 +8,12 @@ A self-contained, Sonoran-themed prototype. Start with a concern and a Tucson-ar
 2. Run `node test.cjs`. The suite uses Node’s built-ins. It runs **209 existing cumulative checks + 15 worksheet checks**. The first 99 are also printed separately as part of the cumulative suite. The worksheet checks and one dedicated replay button support the practice demo; ordinary searches keep their separate date checks.
 3. Use **Try the December 16 worksheet replay**. It fills exactly `Where can I weigh in on Tucson’s native plant list?` with location `Tucson, AZ`. Nothing is sent. The replay is **dated local data, not live retrieval**.
 
+## For judges
+
+This repository is a self-contained local HTML app and test suite. There is no build step, server, account, or network dependency for the saved sample. Open `index.html`, use the replay button, and inspect the linked official sources.
+
+The demo is intentionally a **dated replay** from December 16, 2026. It does not claim that a meeting is currently open. The point is to show how a concern can be checked against a saved official notice, how relevance is labeled, and how a verified route leads to an optional local worksheet. Nothing is submitted.
+
 ## Demo cues and coverage
 
 - Point to the **Historical replay** warning and **Direct agenda match** on the Landscape Advisory Committee result. Its [official agenda, p. 1](https://assets.tucsonaz.gov/share/bcc/43655.pdf) lists item **3.A “Plant List + Memo to M&C — Discussion”** and, separately, item **5 “Call to the Audience (time permitting)”**. The meeting is listed for 3:30–5:00 p.m., in person or on Teams. The item is an advisory discussion, not a vote to remove or preserve saguaros on a parcel; no advance signup or written-comment route for it is verified. Point to the official agenda links and the **who decides / who advises / who accepts input** section.
