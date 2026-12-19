@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Public Comment helps you find Tucson-area public meetings, hearings, and written-comment channels for the issues you care about.">
+<meta name="theme-color" content="#542f45">
+<title>Public Comment · Tucson Zoning Examiner</title>
+<style>
+:root{--ink:#272d2b;--muted:#55615a;--forest:#244e42;--forest-deep:#153a31;--sage:#c5d4bf;--rule:#d9d5c5;--paper:#faf6ee;--cream:#fffdf8;--line:#d1cdbb;--focus:#8c431e;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main,footer{max-width:1040px;margin:auto;padding:1.1rem 1.65rem}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:500;line-height:1.12;letter-spacing:-.018em}h1{font-size:clamp(2.9rem,5.4vw,5.05rem);line-height:1.015;letter-spacing:-.045em;margin:.65rem 0 1rem;text-wrap:balance}h2{margin:.35rem 0 .65rem;font-size:1.9rem;text-wrap:balance}h3{font-size:1.34rem;margin:.45rem 0 .4rem;text-wrap:pretty}h4{font-size:1rem;margin:.7rem 0 .2rem}p{margin:.55rem 0 .9rem}
+/* Dusk is drawn in layers, with the text and search on a clean paper surface. */
+.sky{position:relative;isolation:isolate;overflow:hidden;color:#fff9ed;background:linear-gradient(180deg,#39324d 0%,#633b51 26%,#985155 49%,#c67760 66%,#eba276 77%,#f6c48c 89%,#f6d9aa 100%)}
+.sky::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,rgba(32,29,50,.37),transparent 55%),radial-gradient(ellipse 44% 50% at 72% 77%,rgba(255,215,153,.26),transparent 70%)}
+.site-header,.hero,.landscape{position:relative;width:100%;max-width:1180px;margin-inline:auto;padding-inline:clamp(1.25rem,4.4vw,3.5rem)}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;flex-wrap:wrap;padding-top:1.4rem;padding-bottom:1.3rem}.wordmark{display:inline-flex;align-items:center;gap:.65rem;color:inherit;font:600 1.14rem/1.25 Georgia,'Times New Roman',serif;letter-spacing:.012em;text-decoration:none}.wordmark svg{width:2.1rem;height:2.1rem;flex:none;color:#f9d8a1}.edition{display:inline-flex;align-items:center;gap:.5rem;font-size:.67rem;line-height:1.5;letter-spacing:.115em;text-transform:uppercase;font-weight:700;color:#f5e4d1}.edition::before{content:'';width:.36rem;height:.36rem;border-radius:50%;background:#f7bf85;flex:none}
+.hero{padding-top:clamp(2.3rem,4.8vw,4.35rem);padding-bottom:clamp(1.3rem,2.9vw,2.3rem)}.hero-copy{max-width:41rem;position:relative;z-index:1}.kicker{margin:0;text-transform:uppercase;letter-spacing:.135em;font-size:.73rem;line-height:1.6;font-weight:700;color:#ffe0bc}.hero h1{color:#fff9ed}.lead{max-width:34rem;font-size:clamp(1.04rem,1.3vw,1.18rem);line-height:1.58;margin:0 0 1.75rem;color:#f7eee5;text-wrap:pretty}
+.search-shell{position:relative;z-index:3;max-width:41rem;margin:0 0 -4.3rem}.search-shell form{margin:0;padding:1.35rem 1.5rem 1.25rem;background:var(--cream);color:var(--ink);border:1px solid rgba(83,56,52,.24);border-radius:1rem;box-shadow:0 .95rem 2.25rem rgba(45,28,40,.23),0 .12rem .25rem rgba(45,28,40,.1)}.search-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.35rem 1rem;flex-wrap:wrap;margin-bottom:.85rem}.search-heading h2{font:600 1.24rem/1.3 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:-.018em;margin:0}.search-heading span{color:var(--muted);font-size:.78rem;letter-spacing:.025em}.fields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:.95rem}label{display:block;font-weight:700;font-size:.88rem;line-height:1.5;margin-bottom:.3rem}.hint{font-weight:400;color:var(--muted);font-size:.8rem}input{width:100%;min-height:3.05rem;font:inherit;font-size:1rem;border:1px solid #8b9489;border-radius:.42rem;padding:.65rem .78rem;color:var(--ink);background:#fff;box-shadow:inset 0 1px 2px rgba(32,44,35,.04);transition:border-color .15s,box-shadow .15s}input:hover{border-color:#4d6558}input:focus-visible{border-color:#31574a;box-shadow:0 0 0 3px rgba(79,124,102,.18)}input::placeholder{color:#616c63;opacity:1}.search-action{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem .9rem;margin-top:1rem}button{font:inherit;font-weight:700;border-radius:.42rem;padding:.67rem 1rem;cursor:pointer;border:1px solid var(--forest-deep);background:var(--forest-deep);color:#fffdf8;line-height:1.4;transition:background .15s,box-shadow .15s}button:hover{background:#245444}button[type=submit]{display:inline-flex;align-items:center;gap:.6rem;padding-inline:1.15rem}button[type=submit] svg{width:1.1rem;height:1.1rem}button.example{border:1px solid #c3cdbe;color:var(--forest-deep);background:#edf2e8;margin:0;font-weight:600;font-size:.8rem;line-height:1.35;padding:.42rem .68rem;border-radius:1.5rem;white-space:normal;text-align:left}button.example:hover{background:#dfe9d7;border-color:#9daf9b}a{color:#1a5a48;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.search-shell a:focus-visible,.sky a:focus-visible{outline-color:#fff1d0;box-shadow:0 0 0 2px #542f45}.search-shell input:focus-visible{outline:2px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 3px rgba(79,124,102,.18)}
+.landscape{height:clamp(12.5rem,23vw,18.5rem);padding-inline:0;pointer-events:none}.landscape svg{display:block;width:100%;height:100%;overflow:hidden}.landscape path{stroke:none}.landscape .sun{fill:#ffe0a1;filter:drop-shadow(0 0 .65rem rgba(255,214,152,.24))}.landscape .glow{opacity:.34}.landscape .wisp{fill:#ffddb4;opacity:.17}.landscape .ridge-far{fill:#a75c63}.landscape .ridge-west{fill:#864b5b}.landscape .ridge-mid{fill:#654358}.landscape .ridge-near{fill:#403349}.landscape .ridge-fore{fill:#232f36}.landscape .cactus{fill:#1e2e33}.landscape .rock{fill:#392e40}.landscape .cactus-detail path{fill:none;stroke:#596b69;stroke-width:1.25;stroke-linecap:round;opacity:.5}
+.content{padding:0 1.65rem 1.25rem}.content>*{max-width:1040px;margin-inline:auto}.details{margin:0 auto 1.4rem;border:1px solid var(--line);border-radius:.65rem;background:#f4f0e4;padding:0 1rem}.details>summary{padding:.85rem 0;font-size:.9rem}details>summary::marker{color:#56715d}.details p{font-size:.9rem;line-height:1.65;max-width:76ch}.details[open]{padding-bottom:.25rem}.details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6rem}
+#results:focus{outline:none}.card{border:1px solid var(--line);border-radius:.7rem;background:var(--cream);padding:1.4rem 1.6rem;margin:1rem 0;box-shadow:0 1px 2px rgba(43,46,32,.035)}.card .card{border-color:#dedccb;background:#faf8f1;box-shadow:none}.label{display:inline-block;font-size:.7rem;line-height:1.5;color:#224c3c;background:#e7efdf;border-radius:.25rem;padding:.22rem .48rem;font-weight:750;letter-spacing:.036em;margin:0}.label.closed{background:#f2e8d8;color:#714d23}.relevance-direct{background:#dfeedb;color:#204c3b}.relevance-body-only{background:#e8ede2;color:#3c533c}.relevance-no-item,.relevance-general-feedback{background:#f2e8d8;color:#674822}.label.open{background:#dcebdd}
+.meta,.hint{color:var(--muted);font-size:.86rem}.meta{line-height:1.65}.eyebrow{font-size:.72rem;line-height:1.5;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.1rem;color:#325141}ul,ol{padding-left:1.35rem}li{margin-bottom:.4rem}dt{font-weight:750;font-size:.85rem;margin-top:.65rem;color:#34443b}dd{margin-left:0;overflow-wrap:anywhere;margin-top:.1rem}dl{margin:.7rem 0}.notice{border-left:4px solid #567e67;padding:.2rem .9rem;margin:.8rem 0}.notice.caution{border-color:#9d6e29}.panel{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.1rem}.panel:first-of-type{border-top:0;padding-top:0;margin-top:0}.panel:has(>dl[aria-label]),.card>.panel:has(>dl){border-top:1px solid var(--line);padding-top:1.05rem;margin-top:1.15rem}.panel>h3{font-size:1.08rem}.compact{margin:.35rem 0}.key-questions{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}.answer{background:#f3f0e4;border-radius:.45rem;padding:.8rem 1rem}.answer strong{display:block;font-family:Georgia,serif;font-size:1.35rem}.answer p{margin:.35rem 0}.tag{font-size:.78rem;font-weight:700}.route{margin:.7rem 0;padding:.8rem 1rem;border:1px solid #b9c8b9;border-radius:.45rem;background:#f4f8ef}.route p{margin:.4rem 0}.route strong{font-size:1.04rem}summary{cursor:pointer;font-weight:700;color:#214f3d}.details p{font-size:.9rem}.wordwrap{overflow-wrap:anywhere}.source-list li{margin-bottom:.65rem}.sample-note{font-size:.88rem}.card:first-child{margin-top:0}.card:first-child .label{background:#e6eee0}.card h2+.meta{color:var(--muted)}.card a{overflow-wrap:anywhere}.card .card .label{background:#edf0df;color:#4e562e}.card .card .label.closed{background:#f2e8d8;color:#674822}footer{margin-top:0;padding-top:.4rem;padding-bottom:2.2rem;font-size:.8rem;color:#59645a;line-height:1.75;border-top:1px solid var(--rule)}footer p{max-width:78ch;margin:1rem 0 0}
+@media(min-width:1000px){.hero{padding-bottom:clamp(2.15rem,3.9vw,3.5rem)}.hero-copy{max-width:49rem}.lead{max-width:35rem}.search-shell{max-width:44rem}}
+@media(max-width:700px){.site-header{padding-top:1rem;padding-bottom:1.05rem}.edition{font-size:.61rem;letter-spacing:.095em}.hero{padding-top:1.65rem;padding-bottom:1.45rem}.search-shell{margin-bottom:-3.6rem}.search-shell form{padding:1.1rem 1rem 1.05rem}.search-heading{margin-bottom:.75rem}.search-heading h2{font-size:1.17rem}.fields{grid-template-columns:1fr;gap:.1rem}label{margin-bottom:.28rem}input{min-height:3rem}.search-action{margin-top:.8rem}button[type=submit]{flex:1 0 100%;justify-content:center;min-height:3rem}.search-examples{display:flex;flex-wrap:wrap;gap:.38rem}.card,form{padding:1.1rem}.content{padding-inline:1.1rem}.card{padding:1.1rem 1.08rem}.card h2{font-size:1.66rem}.key-questions{grid-template-columns:1fr}.details{padding-inline:.8rem}.landscape{height:clamp(10.7rem,45vw,15.5rem)}.landscape svg{width:120%;margin-left:-6%}.meta{line-height:1.7}}
+@media(max-width:360px){.edition::before{display:none}.wordmark svg{width:1.9rem;height:1.9rem}.search-shell form{padding-inline:.82rem}.card{padding-inline:1rem}button.example{font-size:.78rem}.site-header,.hero,.landscape{padding-inline:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}input,button{transition:none}}
+@media(prefers-contrast:more){:root{--ink:#171d19;--muted:#34443a;--line:#77796d}.card,.search-shell form{border-color:#626253}.search-shell form{box-shadow:0 0 0 2px #272d2b}input{border-color:#283a30}.label,.card .card .label{border:1px solid currentColor}}
+@media print{button{display:none !important}body{background:#fff;color:#000}.sky{color:#000;background:none}.sky::before,.landscape{display:none}.site-header{padding-bottom:1rem}.hero{padding-top:1rem;padding-bottom:1rem}.hero h1{color:#000}.lead,.kicker{color:#111}.search-shell{margin-bottom:0;box-shadow:none}.search-shell form{box-shadow:none}.content{padding-top:1rem}.content button{display:none !important}a{color:inherit}footer{border-top:1px solid #aaa}.card,.details{break-inside:avoid;box-shadow:none}}
+.worksheet{background:var(--worksheet-bg,#eef2e8);color:var(--worksheet-text,#222a25);margin-top:.8rem;padding:clamp(.75rem,3vw,1.15rem);border:1px solid #bdcbbd;border-radius:.6rem}
+.worksheet textarea{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--worksheet-input,var(--cream));border:1px solid #829482;border-radius:.45rem;padding:.6rem;margin:.25rem 0 .65rem;resize:vertical;min-height:4.6rem}
+.worksheet textarea:focus-visible{outline:3px solid #a64f24;outline-offset:3px}
+.worksheet .worksheet-context{overflow-wrap:anywhere}
+.worksheet textarea[readonly]{min-height:8.5rem}.worksheet button:disabled{opacity:.55;cursor:not-allowed}
+.worksheet{box-shadow:inset 0 2px 0 rgba(54,93,71,.12)}
+.worksheet>h3{font-family:Georgia,serif;font-weight:500;font-size:1.25rem;line-height:1.2;margin:.1rem 0 .45rem}
+.worksheet label{font-size:.86rem;line-height:1.45;margin:.5rem 0 .2rem}
+.worksheet textarea{font-size:1rem;line-height:1.55;padding:.65rem .7rem;margin:.15rem 0 .55rem}
+.worksheet>p{margin:.5rem 0 .7rem}
+.worksheet .worksheet-context{font-weight:600;font-size:.88rem;color:#315343}
+.worksheet button{margin:.1rem .55rem .2rem 0}
+.worksheet .notice{margin:.6rem 0;padding:.2rem .7rem;font-size:.9rem}
+.worksheet [hidden]{display:none}
+@media(max-width:700px){.worksheet{padding:.9rem .8rem}.worksheet textarea{font-size:16px}.worksheet button{min-height:2.75rem}.worksheet .notice{font-size:.86rem}}
+@media print{.worksheet{break-inside:avoid}.worksheet button{display:none !important}}
+</style>
+<div class="sky">
+<header class="site-header">
+<a class="wordmark" href="#search" aria-label="Public Comment home"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="28" cy="12.5" r="6.1" fill="currentColor"/><g stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M28 2v3M28 20v3M17.5 12.5h3M35.5 12.5h3M20.5 5l2 2M33.5 18l2 2M20.5 20l2-2M33.5 7l2-2"/></g><path d="M2 31c5-1 8-5 12-4s5 4 10 3 8-5 14-2v12H2z" fill="currentColor"/><path d="M18 25V13m0 7c-4 0-4-3-4-6m4 11c4 0 5-2 5-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Public Comment</span></a>
+<span class="edition">Tucson-area civic guide · December 16, 2026</span>
+</header>
+<section class="hero" aria-labelledby="page-heading">
+<div class="hero-copy">
+<p class="kicker">A concern is enough. No case number needed.</p>
+<h1 id="page-heading">Where can I<br>weigh in?</h1>
+<p class="lead">Say what matters to you. Find the public meetings, hearings, and written-comment channels where Tucson officials may be deciding or discussing it.</p>
+</div>
+<div class="search-shell">
+<main>
+<form id="search">
+<div class="search-heading"><h2>Find your way to weigh in</h2><span>Concern + location</span></div>
+<div class="fields">
+<div><label for="issue">What do you want officials to hear?</label><input id="issue" maxlength="280" required placeholder="I want to protect saguaros in Tucson"></div>
+<div><label for="location">Where? <span class="hint">City, neighborhood, or address</span></label><input id="location" maxlength="150" required placeholder="Tucson, AZ"></div>
+</div>
+<div class="search-action">
+<button type="submit"><span>Find where to weigh in</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-4.5-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="search-examples" aria-label="Example concerns and locations">
+<button type="button" class="example" data-location="Tucson, AZ">I want to protect saguaros in Tucson</button>
+<button type="button" class="example" data-location="Tucson, AZ">I’m concerned about water and flooding</button>
+<button type="button" class="example" data-location="Tucson, AZ">I want more housing development</button>
+</div>
+</div>
+<div class="search-action"><button type="button" class="example" id="worksheet-replay">Try the December 16 worksheet replay</button></div>
+<p id="issue-hint" class="meta">This sample checks Tucson Mayor &amp; Council and selected boards and commissions. It ranks verified public input by relevance to the concern. Coverage is limited to the saved notices, not a complete citywide search.</p>
+</form>
+</div>
+</section>
+<div class="landscape" role="img" aria-label="A warm dusk sky over the Sonoran Desert, with a setting sun behind mountain ridges and tall saguaro silhouettes.">
+<svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<circle class="glow" cx="748" cy="234" r="112" fill="#ffd697"/><circle class="sun" cx="748" cy="234" r="78"/>
+<path class="wisp" d="M80 179c50-12 85-5 126-8 28-2 45-9 73-6 31 3 27 13 64 11-40 3-75 0-118 3-52 4-83 6-145 0ZM802 131c28-9 57-3 88-6 19-2 27-7 52-4 19 2 37 7 66 3-40 8-67 3-96 7-43 6-67 3-110 0ZM533 80c22-4 45-3 58-1 22 3 28 0 48 1-24 5-43 2-69 2-13 0-24 0-37-2ZM945 213c28-7 65-6 86-2 29 6 59 3 91 5-40 3-79-3-109-4-21-1-44 3-68 1Z"/>
+<path class="ridge-far" d="M0 258 44 242l25-21 16-15 18 14 25 19 32 9 29-15 23-25 14-20 12-8 11 5 22 30 19 26 34 24 24 1 33-19 29-18 17-6 24 14 34 31 26 9 24-4 35-21 17-17 22 12 25 18 32 2 32-17 33-22 22-18 19-9 19 13 17 17 27 28 21 15 30 3 30-7 20-10 22 6 32 17 36 11 31-6 28-11 26-17 26-7 31 14 29 18 35-6 35-16 29-13 25-8 25 11 30 17 30 7 32-10 27-10 26-18 25 9 23 24 28 19 18 8 35 12 13 8V320H0Z"/>
+<path class="ridge-west" d="M0 264 60 246l23-19 29-22 16-10 15 5 24 28 30 29 40 17 29 1 26-20 22-29 17-11 15 9 16 20 20 20 25 14 31 7 19-5 26-25 26-14 20 5 18 17 25 24 36 14 24-1 28-16 19-15 16 12 20 18 23 12 30 7 33-2 27-18 24-13 17 8 25 17 34 8 25-5 24-21 28-19 29-12 27 7 32 23 23 12 22 1 30-14 34-21 31-14 26 4 28 17 32 18 25-3 28-13 21-15 21 2 30 20 30 14 23 4 20-4 18-13 15 2 20 17 28 10 32-9 28-9 30 13 34 18V320H0Z"/>
+<path class="ridge-mid" d="m0 285 61-9 31-16 24-20 22-11 20 7 22 21 26 17 36 12 29-5 24-15 19-26 18-10 20 9 25 20 29 11 26 3 22-10 20-18 19-7 20 9 23 17 28 8 22-1 26-19 21-19 20-9 19 12 24 21 21 11 29 4 20-5 28-24 22-18 19-7 22 11 25 22 21 13 27 7 25-6 26-20 22-17 24-4 24 12 25 15 31 6 29-4 27-18 24-13 22 7 27 17 33 9 27-3 24-16 22-16 20 7 26 17 33 9 29 4 22-3 31-12 32-4 38 11 33 17 32 9 29 9V320H0Z"/>
+<path class="ridge-near" d="M0 294 54 281l25-10 25-17 20-9 19 3 20 15 26 10 28 4 22-10 23-16 20-8 19 6 23 15 22 6 27-1 22-13 17-13 20-6 20 11 22 12 26 4 25-6 25-14 16-12 20-4 21 10 22 14 24 3 24-6 19-16 19-9 20 7 23 13 21 5 26-5 22-13 20-13 19-4 20 9 22 17 25 7 26-1 20-11 23-17 20-9 19 8 25 15 25 3 26-8 23-16 20-10 21 3 22 13 29 12 26 2 28-11 22-16 20-9 20 5 20 15 23 12 29 5 28-4 22-13 20-15 20-4 20 13 26 17 31 7 26-5 24-14 19-7 22 7 25 11 26 2 24-8 29-10 28 6 28 13 30 8V320H0Z"/>
+<g class="rock"><path d="m80 306 10-13 10-3 10 6 10 12 23 8H70Z"/><path d="m358 317 12-7 13-1 8 4 10 7Z"/><path d="m1019 309 9-9 12-3 8 5 9 8 12 4-14 4H1028Z"/></g>
+<g class="cactus">
+<!-- Broad-armed saguaro at left. -->
+<path d="M98 290V162c0-13 2-19 6-24 3-4 9-4 12 0 4 5 6 11 6 24v38h16v-32c0-10 4-13 11-13s11 3 11 13v45c0 12-6 17-18 17h-21v44h23v-30c0-9 4-12 10-12s11 3 11 12v40c0 10-5 16-16 16H78c-10 0-15-5-15-14v-42c0-9 4-12 11-12s11 3 11 12v31h13Zm-6-80h-1Z"/>
+<!-- Slender saguaro against the sunset, right. -->
+<path d="M854 291V179c0-10 2-15 5-19 2-3 7-3 9 0 3 4 5 9 5 19v24h9v-19c0-7 3-10 7-10s7 3 7 10v29c0 9-4 12-12 12h-12v35h17v-24c0-7 3-10 7-10s7 3 7 10v37c0 8-4 12-11 12h-56c-8 0-11-4-11-11v-30c0-7 3-10 7-10s7 3 7 10v21h12Zm-1-51Z"/>
+<!-- Young saguaro on the left slope. -->
+<path d="M305 315v-48c0-7 1-11 4-14 2-2 6-2 8 0 2 3 4 7 4 14v13h9v-11c0-5 2-8 6-8s6 3 6 8v16c0 6-3 9-9 9h-13v13h15v-10c0-5 2-8 6-8s6 3 6 8v16c0 6-3 9-9 9h-42c-6 0-9-3-9-8v-16c0-5 2-8 6-8s6 3 6 8v8h4Z"/>
+<!-- Tall central-right saguaro with an open silhouette. -->
+<path d="M1089 313V160c0-12 2-19 7-25 4-5 11-5 15 0 5 6 7 13 7 25v42h20v-35c0-10 4-14 12-14s12 4 12 14v50c0 12-6 19-20 19h-25v43h29v-33c0-10 4-14 12-14s12 4 12 14v42c0 11-5 18-19 18h-74c-11 0-17-6-17-17v-46c0-10 4-14 12-14s12 4 12 14v34h10Zm-6-85Z"/>
+<!-- Low saguaro on the right foreground. -->
+<path d="M765 318v-32c0-5 1-8 3-10 2-2 5-2 7 0 2 2 3 5 3 10v8h6v-6c0-4 1-6 4-6s4 2 4 6v10c0 4-2 6-6 6h-9v5h11v-6c0-4 1-6 4-6s4 2 4 6v10c0 4-2 6-6 6h-29c-4 0-6-2-6-6v-10c0-4 1-6 4-6s4 2 4 6v5h2Z"/>
+</g>
+<g class="cactus-detail"><path d="M109 174v-6M113 187v-7M113 218v-6M114 256v-6M111 288v-7M144 193v-7M145 218v-5M83 217v-6M88 242v-8M1110 180v-8M1115 202v-6M1115 232v-7M1116 274v-6M1110 298v-7M1148 209v-8M1150 235v-6M1081 232v-7M1086 254v-6M305 277v-5M311 288v-6M322 290v-5M290 293v-5M875 206v-5M877 223v-5M897 223v-5M898 241v-6M856 247v-5M858 270v-6M784 290v-4M784 305v-4"/></g>
+<path class="ridge-fore" d="M0 320v-15c42-5 69-5 103-2 30 3 48 5 84 2 28-2 54-6 78-10 30-6 62-7 91-2 38 7 57 10 98 13 38 4 82 5 125 3 64-2 111-6 163-10 55-4 109-4 167-1 53 3 94 4 148 1 57-3 91-6 140-1 55 5 122 7 187 3 39-2 67-4 109-2 30 1 52 3 87 0 33-3 67-6 97-2 34 4 69 7 120 4v19Z"/>
+</svg>
+</div>
+</div>
+<div class="content">
+<div id="results" tabindex="-1" aria-live="polite"></div>
+<details class="details"><summary>What this pilot covers · how to read the opportunities</summary>
+<p><strong>Read December 16, 2026.</strong> This is a local, dated snapshot, not live monitoring. The browser makes no background requests. A posted notice can change or be canceled after the snapshot. Follow the linked City source before you travel, register, write, or rely on a deadline.</p>
+<p><strong>Start with the opportunity.</strong> The product checks concern relevance before ranking participation options. A checked agenda item can be “Direct agenda match”; a body whose remit fits without a matching agenda item is labeled “Body relevant; no matching agenda item found”; and a standing Clerk channel is “General feedback only.” The item titles and relevance reason are displayed separately from the evidence that the public may participate. A Teams link alone is not participation evidence. The product states what is being discussed, what the sources establish about who decides, advises, and accepts input, the published time or deadline, and how to participate. Open opportunities are separated from meetings without a verified input route and from canceled or past meetings.</p>
+<p><strong>Coverage in this demo:</strong> the Clerk’s public roster and the official Planning Commission, Zoning Examiner, and Board of Adjustment pages; Council’s Clerk agenda portal; and the City’s public participation, research-tools, landscape, climate, and water resources. The search is a hand-curated, small sample of those records, not a complete scan of every agenda or body. A concern or place that is not covered gets no fabricated route. The City’s climate and youth-climate pages were checked for open policy-comment opportunities; no current open route for the saguaro concern was verified there. A grant application, tree donation, service request, or site feedback form is not a public-comment opportunity.</p>
+<p><strong>Proposal records are a secondary lead.</strong> The lower “What’s being proposed” section retains the official Desert Springs rezoning and Booher garage application records, with separate decision bodies. They do not gate the discovery of public comment. The saved saguaro record still says “Not verified” for plants documented on site and for preservation, relocation, or removal outcomes; neither is a finding that saguaros are absent. The Landscape Advisory Committee’s posted plant-list discussion is a policy-level lead, not proof of a Desert Springs plant outcome.</p>
+<p>This local preview does not submit comments or store searches. Official links open City, City Clerk, or City-hosted material; an email link opens your own mail app.</p>
+</details>
+<noscript>This preview needs JavaScript. Start with the City Clerk’s <a href="https://clerksboards.tucsonaz.gov/boards/">Boards and Commissions roster</a> and the <a href="https://tucsonaz.hylandcloud.com/221agendaonline/">Mayor & Council agenda portal</a>.</noscript>
+</main>
+</div>
+<footer><p>Saved official-notice snapshot · Read December 16, 2026. The pilot does not confirm that a meeting is still open. Check the linked City sources before participating. Nothing is published or sent from this preview.</p></footer>
+<script id="engine">
+// This is a deliberately small, reviewable snapshot of the official sources
+// read on 2026-12-16. It does not fetch or invent updated hearing information.
+const sources = Object.freeze({
+ page:'https://www.tucsonaz.gov/Departments/Planning-Development-Services/Public-Meetings-Boards-Committees-Commissions/Zoning-Examiner',
+ agenda:'https://www.tucsonaz.gov/files/sharedassets/public/v/2/pdsd/documents/boards-committees-commissions/ze/121726/agenda-12-17-26.pdf#page=1',
+ faq:'https://www.tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/boards-committees-commissions/ze/zoning-examiner-faq_2023.pdf',
+ packet:'https://www.tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/boards-committees-commissions/ze/121726/tp-ent-1026-00015_web_packet.pdf#page=1',
+ pdp:'https://www.tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/boards-committees-commissions/ze/121726/preliminary-development-plan_12.03.2026.pdf',
+ pro:'https://pro.tucsonaz.gov/plandetails/TP-ENT-1026-00015/',
+ address:'https://pro.tucsonaz.gov/address_search/?address=10129+E+SPEEDWAY+BL',
+ demo:'https://pro.tucsonaz.gov/permitdetails/TC-DMO-0225-00048/',
+ council:'https://www.tucsonaz.gov/Departments/Clerks/Mayor-Council-Agendas',
+ councilGuide:'https://www.tucsonaz.gov/files/sharedassets/public/v/1/clerks/documents/agenda-committee/mc-meeting-public-participation_may-2024_final.pdf#page=1',
+ board:'https://www.tucsonaz.gov/Departments/Planning-Development-Services/Public-Meetings-Boards-Committees-Commissions/Board-of-Adjustment',
+ boardAgenda:'https://tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/boards-committees-commissions/baj/2026/123026/dec-30-2026-agenda.pdf#page=1',
+ boardSchedule:'https://tucsonaz.gov/files/sharedassets/public/v/2/pdsd/documents/boards-committees-commissions/baj/2026/2026-board-of-adjustment-deadlines-and-meeting-schedules.pdf#page=1',
+ clerkAgendas:'https://tucsonaz.hylandcloud.com/221agendaonline',
+ clerkCancelled:'https://tucsonaz.hylandcloud.com/221agendaonline/Documents/ViewDocument/Mayor___Council_-_Regular_(CANCELLED)_2024_Agenda_1_5_2027_5_30_00_PM.pdf?meetingId=2024&documentType=Agenda&itemId=&publishId=&isSection=false',
+ cces:'https://clerksboards.tucsonaz.gov/boards/?board=126',
+ ccesAgenda:'https://assets.tucsonaz.gov/share/bcc/43639.pdf',
+ ccesRetreat:'https://assets.tucsonaz.gov/share/bcc/43640.pdf',
+ lac:'https://clerksboards.tucsonaz.gov/boards/?board=44',
+ lacAgenda:'https://assets.tucsonaz.gov/share/bcc/43655.pdf',
+ cwac:'https://clerksboards.tucsonaz.gov/boards/?board=23',
+ cwacFinance:'https://assets.tucsonaz.gov/share/bcc/43629.pdf',
+ cwacPolicy:'https://assets.tucsonaz.gov/share/bcc/43608.pdf',
+ cwacCancelled:'https://assets.tucsonaz.gov/share/bcc/43696.pdf',
+ cwacPrevious:'https://assets.tucsonaz.gov/share/bcc/43507.pdf',
+ pc:'https://www.tucsonaz.gov/Departments/Planning-Development-Services/Public-Meetings-Boards-Committees-Commissions/Planning-Commission',
+ pcCancel:'https://www.tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/boards-committees-commissions/planning-commission/12.16.26/pc-agenda-12.16.26-cancellation.pdf',
+ councilWrite:'https://www.tucsonaz.gov/Government/Local-Government',
+ clerkAppeals:'https://www.tucsonaz.gov/Departments/Clerks/Appeals',
+ cityTools:'https://www.tucsonaz.gov/Government/City-Information/Zoning-Rules-Planning/Maps-Records',
+ publicRoster:'https://www.tucsonaz.gov/Departments/Clerks/Boards-Committees-Commissions'
+});
+// The official page was reread 2026-12-16. Its linked Board page identifies
+// the 12/30 agenda; its linked Council portal identifies the 1/5 meeting as cancelled.
+
+// Official page, accessed 2026-12-16: the latest listed meeting is 12/17;
+// it says hearings are in person only starting 9/24/2026. It lists no later
+// hearing than 12/17. The December 17 agenda has one numbered item: Desert Springs.
+// The Dec. 10 agenda's Bondante House / City Hall items are not in this sample.
+const snapshot = {
+ checked:'2026-12-16',
+ agendaDate:'2026-12-17',
+ agendaTime:'6:00 p.m.',
+ agendaLocation:'City Hall, first floor, Mayor and Council Chambers, 255 W. Alameda St., Tucson, AZ 85701',
+ faqRevision:'9/21/23',
+ writtenAddress:'PDSD, 201 N. Stone Ave., Tucson, AZ 85726',
+ writtenEmail:'Tucsonrezoning@tucsonaz.gov',
+ testimony:'Anyone may attend and give testimony at a Zoning Examiner hearing.',
+ inPersonOnly:'Zoning Examiner public hearings are in person only, starting September 24, 2026.',
+ written:'Anyone may send written comments to the Zoning Examiner before the hearing. Reference the case by name, address, or case number. Comments go to PDSD and become part of the public record. PDSD forwards them to the Zoning Examiner; it does not alter or edit them.',
+ outsideHearing:'The Zoning Examiner may not communicate with anyone about the merits of a case outside the public hearing.'
+};
+Object.assign(snapshot,{
+ pdp:'https://tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/boards-committees-commissions/ze/121726/preliminary-development-plan_12.03.2026.pdf#page=1',
+ boardDate:'2026-12-30', boardTime:'1:30 p.m.', boardSession:'regular session',
+ boardEmail:'DSD_Zoning_Administration@tucsonaz.gov',
+ councilDate:'2027-01-05', councilTime:'5:30 p.m.', clerkEmail:'cityclerk@tucsonaz.gov'
+});
+const noticeMatches = [
+ {term:'Desert Springs rezoning', aliases:['desert springs rezoning'], case:'TP-ENT-1026-00015', address:'10129 E Speedway Blvd', project:'Habitat for Humanity Desert Springs Rezoning'},
+ {term:'Bondante House', aliases:['bondante house', 'bondante house historic landmark designation'], case:'TP-ENT-0826-00014', address:'5111 E Citrus St'},
+ {term:'City Hall landmark', aliases:['city hall landmark', 'city hall historic landmark', 'city hall landmark designation'], case:'TP-ENT-1026-00016', address:'20 E Alameda St'}
+];
+const hearingNotices = Object.freeze([
+ {id:noticeMatches[0].case, title:noticeMatches[0].term, date:snapshot.agendaDate, agendaDate:snapshot.agendaDate, time:snapshot.agendaTime, location:snapshot.agendaLocation, status:'listed', agenda:sources.agenda, noticeTerm:noticeMatches[0].term, address:noticeMatches[0].address},
+ {id:noticeMatches[1].case, title:noticeMatches[1].term, date:'2026-12-10', status:'past', agenda:sources.page, noticeTerm:noticeMatches[1].term, address:noticeMatches[1].address},
+ {id:noticeMatches[2].case, title:noticeMatches[2].term, date:'2026-12-10', status:'past', agenda:sources.page, noticeTerm:noticeMatches[2].term, address:noticeMatches[2].address},
+ // "Postponed until further notice" on the official page under Sept. 24, 2026.
+ // The Nov. 5 listing shows a decision; do not show that Sep. agenda as open.
+ {id:'TP-ENT-0726-00013', title:'Sonoran South Solar', date:'2026-09-24', status:'postponed', agenda:sources.page, noticeTerm:'Sonoran South Solar', address:'10002 S Swan Rd'}
+]);
+function normalize(value) {
+ return String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\./g,'').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function isDate(value) {
+ if(typeof value!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+ const d=new Date(value+'T12:00:00Z');
+ return !isNaN(d) && d.toISOString().slice(0,10)===value;
+}
+function tucsonDate(now = new Date()) {
+ const formatter=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'});
+ const parts=Object.fromEntries(formatter.formatToParts(now).map(p=>[p.type,p.value]));
+ return [parts.year,parts.month,parts.day].join('-');
+}
+function confirmedHearing(notice, today, available = sources) {
+ return notice.status==='listed' && isDate(today) && isDate(notice.date) && notice.date>=today
+  && typeof notice.id==='string' && !!notice.id.trim() && notice.agendaDate===notice.date && notice.date===snapshot.agendaDate
+  && typeof notice.time==='string' && !!notice.time.trim() && typeof notice.location==='string' && !!notice.location.trim()
+  && !!available[notice.agendaSource];
+}
+function matchesIssue(issue, notice) {
+ const q=normalize(issue);
+ if(!q) return false;
+ const aliases=(notice.aliases || [notice.noticeTerm]).map(normalize).filter(Boolean);
+ const id=typeof notice.id==='string' && notice.id.includes('-') && (isDate(notice.date)||isDate(notice.agendaDate))
+  ? notice.id.trim().toLowerCase().replace(/[^a-z0-9]/g,'') : '';
+ return aliases.includes(q) || q.split(' ').includes(id) || (!!id && q.replace(/ /g,'')===id)
+  || (!!notice.address && normalize(notice.address)===q);
+}
+// A missing source, an invalid/old date, or an unrecognized status cannot
+// produce an issue-specific hearing. No general fallback is substituted.
+function findRoutes(issue, today, records = hearingNotices, available = sources) {
+ const q=typeof issue==='string' ? issue.trim() : '';
+ if(!q) return {hearing:null, notice:null};
+ if(!isDate(today) || !available || !Array.isArray(records)) return {hearing:null, notice:null, unavailable:true};
+ const match=records.find(n=>matchesIssue(q,n));
+ if(!match) return {hearing:null, notice:null};
+ const hearing=confirmedHearing({...match, agendaSource:'agenda'},today) && available.agenda===match.agenda
+  && available.page===sources.page && available.faq===sources.faq ? {...match, agenda:available.agenda} : null;
+ return {hearing, notice:match};
+}
+// Discovery uses a dated, small sample. A matching subject keyword is not
+// proof of an effect, a protected species, or a legally required process.
+// A card's process status is independent of its separate participation status.
+const discoverySources = Object.freeze({
+ checked:'2026-12-16',
+ caveat:'Coverage: this saved Tucson-area sample is not a live search, not every City or Pima County body, and not a count of every proposal. For an issue or place outside this sample, check the official source directly. Keyword matches identify documents to read; they do not establish impacts or a comment window.',
+ topics:[
+  {id:'wildlife',label:'Saguaros, native plants, and wildlife',aliases:['saguaro','saguaros','cactus','cacti','native plants','native plant','wildlife','habitat','desert plants','vegetation','trees','climate change','urban heat','sustainability'],question:'Are saguaros documented here, and are there clear preservation or relocation commitments?'},
+  {id:'water',label:'Water, flooding, and stormwater',aliases:['water','flood','flooding','floodplain','floodway','stormwater','drainage','wash','runoff'],question:'What is documented about flooding, drainage, or water on this parcel?'},
+  {id:'housing',label:'Housing and neighborhood change',aliases:['housing','homes','home construction','affordable housing','affordable homes','development','new homes','residential','rezoning','neighborhood','garage addition','add a garage','garage'],question:'What residential project is proposed, and what stage is its decision at?'}
+ ]
+});
+const developmentSample = Object.freeze([
+ {
+  id:'desert-springs',proposal:'Desert Springs',decision:'Habitat for Humanity Desert Springs rezoning',place:{terms:['tucson','south tucson','ward 2','10129 e speedway bl','10129 speedway','13303315h','desert springs'],official:'10129 E Speedway Blvd, Tucson · Ward 2 · parcel 13303315H'},
+  topics:['wildlife','water','housing'],checked:'2026-12-16',
+  summary:'A request to rezone approximately nine acres from Suburban Ranch (SR) to Urban Residence (R-2), for a 57-lot single-family subdivision using the Flexible Lot Development option.',
+  status:'Proposed rezoning. The City’s PRO record shows “Fees Paid”; that is a case record, not a finding that the proposal has been approved or built.',
+  today:'The parcel search still shows City zoning SR, and it describes the property as vacant. A December 2 staff report describes the former school building as demolished. The demolition permit’s inspection history and parcel record are not proof of the land’s current vegetation.',
+  records:[
+   {label:'City parcel and case records',status:'Checked',href:'address',note:'PRO address results connect 10129 E Speedway Blvd to parcel 13303315H and this case. The parcel page currently shows SR, and the rezoning record lists R-2 as the requested new zone, Fees Paid, with application/status date October 2, 2026.'},
+   {label:'Planning & Development Services staff report, pp. 1, 4, 6–8',href:'packet',status:'Read',note:'The request is for one- and two-story attached homes of up to 1,500 square feet, 3–4 bedrooms, maximum height 25 feet. The discussion estimated 25 homes a year and a two-to-two-and-a-half-year buildout after grading; the report labels that a neighborhood-meeting discussion, not an approved construction schedule. It says grading is about a year away as of that meeting.'},
+   {label:'Preliminary Development Plan, December 3, 2026, p. 1',href:'pdp',status:'Read',note:'The drawing labels tax parcel 133-03-315H, 8.92± acres, with 57 proposed lots, a circular street layout, 16 guest spaces, and preliminary open-space/drainage areas. It is a concept plan, not a planting or saguaro-survey exhibit. The packet’s Exhibit III.A is an earlier November 2 version at packet p. 13.'},
+   {label:'Demolition permit TC-DMO-0225-00048 and SITE PLAN_V1.PDF',href:'demo',status:'Check original',note:'The City permit record says demolition, removal, and disposal of about 16,329 square feet of building, foundations, and pavement. Its document table lists SITE PLAN_V1.PDF, COFT - PDSD - PERMIT CARD.PDF, and a demolition notice. This is the separate 2025 demolition permit, not the rezoning site plan. PRO’s public PDF viewer returned a sign-in page, so I could not inspect the drawings to check for plant labels or commitments.'}
+  ],
+  topicsDetail:{
+   wildlife:[
+    {text:'Natural vegetation in the northern floodway is proposed to be retained “as much as is feasible.” This is a qualified proposal for that area, not an individual saguaro count or a promise to preserve any identified cactus.',cite:{label:'Staff report p. 8',href:'packet',page:8}},
+    {text:'Proposed landscape borders and “enhanced landscaping” are described as containing shade trees, drought-tolerant vegetation, or enhanced planting. These are planting descriptions, not a native-plant inventory or evidence that saguaros are there today.',cite:{label:'Staff report pp. 6, 8–9',href:'packet',page:6}}
+   ],
+   water:[
+    {text:'The report says development is not proposed in the mapped northern FEMA floodway and floodplain, that the Tanque Verde Wash floodway is to be dedicated to the regional flood control district, and that the western washes are to remain in existing condition. Some development is proposed in a smaller existing floodplain at the southwest corner; the report discusses engineering and a proposed map revision. It also mentions new swales, basins, and drainage structures.',cite:{label:'Staff report pp. 7–8',href:'packet',page:7}},
+    {text:'The preliminary conditions call for a floodway dedication agreement before grading and a Conditional Letter of Map Revision before a development package is submitted. The record reviewed does not show those items completed.',cite:{label:'Packet preliminary conditions pp. 2–3; PDF pp. 11–12',href:'packet',page:11}}
+   ],
+   housing:[
+    {text:'The request would allow 57 attached homes on about nine acres, using the Flexible Lot Development option. The density stated in the report is about 10.4 units per acre using net land area outside the undeveloped northern floodway. This is a proposal, not evidence that any new homes are occupied.',cite:{label:'Staff report p. 1',href:'packet',page:1}}
+   ]
+  },
+  plant:{status:'not-verified',documented:'Not verified',preservation:'Not verified',next:'Not verified in the reviewed documents.',
+   basis:'The public staff report, preliminary plan, and PRO record do not identify individual saguaros on site. I did not find a native-plant inventory or saguaro preservation, relocation, or removal plan in the documents read. The demolition-permit site-plan PDF could not be opened without the vendor’s sign-in. A qualified “natural vegetation” statement does not verify saguaros are present or that none are.',
+   watch:'A complete, parcel-specific plant inventory or survey, an approved landscape/preservation plan, relocation records, or final civil/grading plans. Check the PRO record and City notices for later revisions before drawing conclusions.'},
+  processes:[
+   {id:'desert-rezoning',body:'Zoning Examiner',decision:'Hears the rezoning request and makes findings and a recommendation to Mayor and Council. The official FAQ says Mayor and Council make final rezoning decisions.',receives:'PDSD receives written comments for the Zoning Examiner; the official agenda covers testimony. The FAQ identifies PDSD as the recipient of written communications and the City page identifies the hearing room.',source:'Official FAQ pp. 1–2; agenda p. 1',
+    meeting:{kind:'hearing',date:'2026-12-17',time:'6:00 p.m.',location:snapshot.agendaLocation,agenda:sources.agenda,watch:sources.page},
+    routes:[{id:'ze-speak',kind:'speak',basis:'posted-hearing',citeKey:'faq',citeUrl:sources.faq,label:'Testify in person',deadline:null,how:'Anyone may attend and give testimony. The agenda sets Call to Order at 6:00 p.m. and includes an oath for persons wishing to testify; the page says hearings are in person only. The FAQ does not specify a speaker-card deadline.',cite:'Official Zoning Examiner FAQ p. 1; official page; agenda p. 1'},
+     {id:'ze-write',kind:'write',basis:'posted-hearing',citeKey:'faq',citeUrl:sources.faq,label:'Submit a written comment',deadline:null,how:'Before the hearing, mail PDSD at 201 N. Stone Ave., Tucson, AZ 85726, or email Tucsonrezoning@tucsonaz.gov. Include the case name, address, or number. Written comments are made public and forwarded to the Examiner. No cutoff time is posted in the sources reviewed.',email:snapshot.writtenEmail,cite:'Official Zoning Examiner FAQ p. 1'}]},
+   {id:'desert-council',body:'Mayor & Council',decision:'The official FAQ identifies Mayor and Council as the final decision-maker on this rezoning, after the Zoning Examiner’s recommendation. I did not find a Council vote on this case on a current agenda.',receives:'City Clerk receives written agenda-related feedback for the Mayor and Council; the participation guide says it is forwarded to Council and City officials.',source:'Official Zoning Examiner FAQ p. 1; City Clerk participation guide p. 2',
+    meeting:null,
+    routes:[{id:'council-write',kind:'write',basis:'standing-guidance',citeKey:'councilGuide',citeUrl:sources.councilGuide,label:'Write to the Mayor and Council',deadline:null,how:'For agenda-related feedback, email cityclerk@tucsonaz.gov or mail the City Clerk, PO Box 27210, Tucson, AZ 85726-7210. This is the Clerk’s writing route, not a scheduled Council hearing on Desert Springs. No specific case-comment deadline was posted in the guide reviewed.',email:snapshot.clerkEmail,cite:'City Clerk participation guide p. 2'}],
+    gaps:['No live Council agenda for this proposal was verified. The only upcoming meeting on the City Clerk portal was canceled; it is not a route for this rezoning.']},
+   {id:'desert-demolition',body:'PDSD Building / demolition permitting',decision:'The permit record describes removal and disposal of the former building, foundations, and pavement under TC-DMO-0225-00048. This is separate from the rezoning request.',receives:'',source:'Official PRO demolition permit record',
+    meeting:null,routes:[],statusNote:'The permit record shows “Inspections,” with an August 4, 2025 final-demo re-inspection noted as required. It does not establish that the entire site is cleared or that the permit remains open for comments.'}
+  ]
+ },
+ {
+  id:'booher-garage',proposal:'Booher garage addition',decision:'C10-26-11 Booher Garage Addition — setback variance request',place:{terms:['tucson','5915 e 5th st','5915 east 5th street','5th street','booher','c10-26-11'],official:'5915 E 5th St, Tucson · R-1'},
+  topics:['housing'],checked:'2026-12-16',
+  summary:'A proposal to expand an existing attached garage. The applicant asks for relief from the required front-street and side-yard setbacks under the City’s Unified Development Code.',
+  status:'The Board of Adjustment notice lists the variance request for December 30, 2026. The Board’s official description says it hears and decides variance requests; the agenda has not been shown to prove the outcome.',
+  today:'The notice describes an approximately 12,200-square-foot R-1 lot with an existing single-family house and attached garage. This sample does not verify a saguaro inventory, a planting outcome, or other environmental effects for this proposal. The Board page is the official page to watch for the decision and later notices.',
+  records:[{label:'Board of Adjustment meeting notice and agenda, pp. 1–2',href:'boardAgenda',status:'Read',note:'The meeting notice calls the proposal a variance to reduce front and side setbacks. It is listed on the regular-session agenda for 5915 E 5th St.'}],
+  topicsDetail:{housing:[{text:'The applicant proposes expanding the existing attached garage. The Board notice says the R-1 dimensional standards are being applied to the new construction and a variance is requested from front-street and side-yard setbacks. The packet does not verify a date to start building.',cite:{label:'Board meeting notice and agenda pp. 1–2',href:'boardAgenda',page:2}}]},
+  plant:null,
+  processes:[{id:'booher-variance',body:'Board of Adjustment',decision:'The Board’s official page says it hears and decides requests for variances from the Unified Development Code. Its December 30 notice lists this variance request.',receives:'The Board’s official page tells people who want to present information to notify PDSD Zoning Administration staff by email. That is not a listed email address for filing written comments.',source:'Official Board page; Board notice p. 1; agenda p. 2',
+   meeting:{kind:'hearing',date:'2026-12-30',time:'1:30 p.m.',location:'Board of Adjustment regular session, at or after 1:30 p.m.; see the official notice for access details',agenda:sources.boardAgenda,watch:sources.board},
+   routes:[{id:'baj-speak',kind:'speak',basis:'posted-hearing',citeKey:'board',citeUrl:sources.board,label:'Ask to present information at the hearing',deadline:null,how:'Email DSD_Zoning_Administration@tucsonaz.gov to notify staff of your intention to present information. Give your name, address, and phone number. The notice also describes joining or dialing into the Teams meeting. No cutoff for that notice was posted on the page, notice, or schedule reviewed.',email:snapshot.boardEmail,cite:'Official Board of Adjustment page; Board meeting notice p. 1'}],
+   gaps:['The official page offers this notification route for presenting information; it does not verify a separate email-comment filing route.']}]
+ }
+]);
+function geography(issue, location) {
+ const a=normalize(issue), l=normalize(location);
+ if(!a||!l)return {state:'needs-location'};
+ const zip=l.match(/\b(857(?:[0-5]\d))\b/);const inArea=l.includes('tucson')||l.includes('pima county')||(zip&&Number(zip[1])<=85750)||l.includes('85701');
+ if(!inArea)return {state:'outside',matched:false};
+ return {state:'covered',matched:true};
+}
+function phraseMatch(phrase, question) {
+ const p=normalize(phrase), q=normalize(question);
+ if(!p)return false;
+ return /^[a-z0-9]+$/.test(p)?q.split(' ').includes(p):q.includes(p);
+}
+function matchedTopics(issue, place) {
+ const q=normalize(issue);
+ const result=[];
+ for(const t of discoverySources.topics){
+  if(t.aliases.some(a=>phraseMatch(a,q)) && (!place||place.terms.some(p=>phraseMatch(p,q))))result.push(t);
+ }
+ return result;
+}
+// A process is separate from a participation route. No route is inferred
+// from a concern keyword or from the general role of a decision body.
+function activeRoute(route, process, today, data, available) {
+ if(!route||!process||process.cancelled||!['speak','write'].includes(route.kind)||!isDate(today)||!isDate(data.checked))return false;
+ if(today>data.checked)return false;
+ if(route.kind==='write'&&route.basis==='standing-guidance')return !!route.how&&!!route.email&&available[route.citeKey]===route.citeUrl;
+ const m=process.meeting;
+ if(!m||!isDate(m.date)||m.date<today)return false;
+ if(process.id==='desert-rezoning')return confirmedHearing({...m,id:'TP-ENT-1026-00015',status:'listed',agendaSource:'agenda',agendaDate:m.date},today)&&available.agenda===m.agenda&&available.page===sources.page&&available.faq===sources.faq&&route.citeUrl===available.faq;
+ if(process.id==='booher-variance')return available.board===m.watch&&available.boardAgenda===m.agenda&&available.board===route.citeUrl&&!!route.email;
+ return false;
+}
+function findDiscovery(issue, location, today, data=discoverySources, proposals=developmentSample, records=hearingNotices, available=sources) {
+ const scope=geography(issue,location);
+ if(scope.state!=='covered'||!isDate(today)||!data||!available)return {scope,concern:matchedTopics(issue),proposals:[],routes:[],verifiedOpen:0,dataChecked:data?.checked||null,unavailable:true};
+ const base={scope,concern:matchedTopics(issue),proposals:[],routes:[],verifiedOpen:0,dataChecked:data.checked};
+ const relevant=proposals.filter(p=>p.place.terms.some(term=>phraseMatch(term,issue))&&matchedTopics(issue,p.place).length>0);
+ const routes=[];
+ for(const p of relevant){
+  for(const process of p.processes){
+   const m=process.meeting;
+   let verified=process.routes.filter(r=>activeRoute(r,process,today,data,available));
+   // The original Zoning Examiner date/status guard is applied by activeRoute.
+   // Its exact official agenda and guidance URLs must also match the snapshot.
+   if(process.id==='desert-rezoning' && (!records.some(n=>n.id==='TP-ENT-1026-00015'&&confirmedHearing({...n,agendaSource:'agenda'},today,available))||!process.routes.every(r=>activeRoute(r,process,today,data,available))))verified=[];
+   for(const r of verified){const open={proposal:p.id,process:process.id,body:process.body,meeting:r.kind==='speak'?m:null};Object.assign(open,r);routes.push(open);}
+  }
+ }
+ return {...base,proposals:relevant.map(p=>{
+  const topics=matchedTopics(issue,p.place).map(t=>t.id);
+  return {id:p.id,proposal:p.proposal,decision:p.decision,topics,checked:p.checked,processes:p.processes.map(x=>x.id),verifiedOpen:routes.some(r=>r.proposal===p.id)};
+ }),routes,verifiedOpen:routes.length};
+}
+const meetingRegistry = Object.freeze([
+ {body:'Board of Adjustment',date:snapshot.boardDate,time:snapshot.boardTime,status:'posted',agenda:sources.boardAgenda,page:sources.board,note:'The Board’s public hearing is listed on a posted agenda. Its page gives a way to ask to present information.'},
+ {body:'Zoning Examiner',date:snapshot.agendaDate,time:snapshot.agendaTime,status:'posted',agenda:sources.agenda,page:sources.page,note:'The Desert Springs item is listed on the agenda. Its published participation options are tied to that notice.'},
+ {body:'Mayor & Council',date:snapshot.councilDate,time:snapshot.councilTime,status:'cancelled',agenda:sources.clerkCancelled,page:sources.clerkAgendas,note:'Canceled for an anticipated lack of quorum. No open speaking slot is shown for this meeting. The Clerk’s guide separately lists writing to the Mayor and Council about agenda-related matters, without a posted deadline.'}
+]);
+// OPPORTUNITIES: the primary product records. They point to a published
+// place to weigh in, or to an official page to watch. A body's general role
+// is never sufficient to claim that a public-comment route is open for a concern.
+const opportunities = Object.freeze([
+ {
+  id:'lac-121626',kind:'public-comment',status:'verified-live',sourceStatus:'posted',checked:snapshot.checked,
+  body:'Landscape Advisory Committee',concern:'wildlife',
+  agendaItems:[{number:'3.A',text:'Plant List + Memo to M&C — Discussion',quote:'Plant List + Memo to M&C',url:sources.lacAgenda,page:1},{number:'3.B',text:'Quarterly Newsletter Draft — ready to send out',url:sources.lacAgenda,page:1},{number:'5',text:'Call to the Audience (time permitting)',quote:'Call to the Audience (time permitting)',url:sources.lacAgenda,page:1}],
+  title:'Plant list, and a public opportunity to speak about city landscape and vegetation',
+  matter:'A City committee advises Mayor and Council on policies, planning, design, management, and public education about Tucson’s landscape and vegetation resources. Its current agenda includes discussion of a “Plant List + Memo to M&C.”',
+  roles:{decides:'Not established for the plant list by the reviewed sources. The Clerk roster describes the body as advisory to Mayor and Council, not as the final decision-maker on a development permit or rezoning.',advises:'Landscape Advisory Committee advises Mayor and Council on landscape and vegetation policies, planning, design, management, and public education (Clerk roster).',accepts:'Landscape Advisory Committee accepts public-audience testimony at the posted meeting, time permitting (agenda item 5). No written-comment intake for this item is verified.'},
+  relevance:'This is the strongest non-zoning lead in the sample for a resident concerned about saguaros and native plants. It is a policy-level committee discussion, not a finding about Desert Springs or a vote to remove or preserve saguaros on that parcel. The notice does not describe the proposed plant-list changes or state whether saguaros are on the list.',
+  authority:'Advisory to Mayor and Council. Its role is to advise on landscape and vegetation policy; it is not the final authority for the rezoning or a permit.',
+  publishedFor:'People concerned about city landscape and native-plant policy, including the posted plant-list discussion.',
+  at:'Wednesday, December 16, 2026 · 3:30–5:00 p.m. · In person or online',
+  where:'Parks & Recreation Administration Building, 900 S Randolph Way, Mesquite Room; or Microsoft Teams (details in the official agenda).',
+  deadline:null,
+  deadlineExact:'No separate sign-up deadline is stated. The meeting is listed for 3:30–5:00 p.m.; Call to the Audience is “time permitting” at item 5, not a guaranteed speaking slot.',
+  accessBasis:{kind:'agenda-audience',href:'lacAgenda',item:'5',quote:'Call to the Audience (time permitting)',url:sources.lacAgenda,page:1},
+  how:'The posted agenda puts “Call to the Audience (time permitting)” at item 5. If you wish to use that public-audience opportunity, attend the meeting by the posted Teams link or in person. No email-comment address or advance speaker registration for this audience item is stated on the agenda or body page.',
+  mode:'In person or Microsoft Teams',email:null,
+  official:{label:'Official LAC agenda dated December 16, 2026',href:'lacAgenda',url:sources.lacAgenda,page:1,excerpt:'Call to the Audience (time permitting)',published:'December 16, 2026',verifiedOn:'2026-12-16'},
+  watch:'lac',related:['lac-schedule'],
+  evidence:'The body page identifies the Landscape Advisory Committee’s landscape and vegetation remit. The City Clerk-hosted agenda, p. 1, lists the committee, date, time, location, item 3.A “Plant List + Memo to M&C — Discussion,” and item 5. No separate written-comment route is verified.'
+ },
+ {
+  id:'lac-012027',kind:'meeting-watch',status:'watch',checked:snapshot.checked,
+  body:'Landscape Advisory Committee',concern:'wildlife',agendaItems:[],
+  title:'Next LAC meeting is scheduled; agenda and public-input item not yet verified',
+  matter:'A future meeting for the same landscape and vegetation advisory body is listed on the December 16 agenda.',
+  authority:'Advisory to Mayor and Council on landscape and vegetation policy.',roles:{decides:'Not established for a future plant-list decision by this dated notice.',advises:'Landscape Advisory Committee advises Mayor and Council on landscape and vegetation policy (Clerk roster).',accepts:'Not verified for January 20, 2027: no agenda is posted for that meeting in the snapshot.'},
+  publishedFor:'A resident who wants to follow the plant-list and vegetation discussion after the December 16 meeting.',
+  at:'Wednesday, January 20, 2027 · time not posted on the reviewed December 16 agenda',
+  where:'Not yet verified for this meeting.',
+  how:'The date is announced; the agenda and any public-audience or written-input instructions for January 20 are not yet verified. Watch the official LAC page.',
+  watch:'lac',related:['lac-schedule'],
+  evidence:'The December 16 agenda p. 1 says “Next meeting: January 20, 2027.” This is a scheduled meeting, not yet an open comment window.'
+ },
+ {
+  id:'cces-retreat-121226',kind:'meeting-watch',status:'past',checked:snapshot.checked,
+  body:'Commission on Climate, Energy, and Sustainability',concern:'climate',
+  agendaItems:[{number:'6',text:'Discussion about how to improve the work of the CCES',url:sources.ccesRetreat,page:1},{number:'8',text:'Review of City of Tucson Legislative Priorities',url:sources.ccesRetreat,page:1},{number:'10',text:'Brainstorming about future priorities for the Commission',url:sources.ccesRetreat,page:1}],
+  title:'The latest posted CCES retreat is in the past',
+  matter:'The commission advises Mayor and Council on climate, energy, sustainability, and environmental impacts. The current page’s posted retreat was for improving the commission’s work and identifying future priorities.',
+  authority:'Advises Mayor and Council on climate, energy, and sustainability goals and the City’s environmental impact and adaptability.',roles:{decides:'Not established as a decision on a particular concern by this retreat agenda. The body advises Mayor and Council.',advises:'Commission on Climate, Energy, and Sustainability advises Mayor and Council on climate, energy, sustainability, and the City’s environmental impact and adaptability (Clerk roster).',accepts:'No public-comment intake is verified for this past retreat. The posted agenda has no public-audience or written-comment item.'},
+  publishedFor:'A climate or sustainability concern. The notice did not publish a specific saguaro proposal.',
+  at:'Saturday, December 12, 2026 · 9:00 a.m.–3:00 p.m.',
+  where:'Watershed Management Group Conference Room, 1137 N Dodge Blvd, Tucson, AZ 85716 (retreat notice).',
+  how:'No participation route is verified for this past retreat. Its posted agenda did not list a public-audience or written-comment item. Watch the official CCES page for a properly noticed future meeting; the reviewed December 10 agenda is also past.',
+  watch:'cces',related:['cces-revised','cces-retreat'],
+  evidence:'CCES current-agenda listing and City-hosted notices. The December 10, 2026 revised meeting had “Call to the audience,” but it was a past meeting. Neither past notice is offered as open.'
+ },
+ {
+  id:'cwac-finance-121726',kind:'public-meeting',status:'verified-live',sourceStatus:'posted',checked:snapshot.checked,
+  body:'Citizens’ Water Advisory Committee — Finance Subcommittee',concern:'water',
+  agendaItems:[{number:'7',text:'Q1 FY27 Review',url:sources.cwacFinance,page:1},{number:'8',text:'CAP Costs',quote:'CAP Costs',url:sources.cwacFinance,page:1},{number:'9',text:'Call to the Audience',quote:'Call to the Audience',url:sources.cwacFinance,page:2}],
+  title:'Public meeting on water finance; use the posted participation instruction',
+  matter:'The notice is for the Finance Subcommittee. Its listed discussion items include a Q1 FY27 review and CAP costs; the main committee advises on the water capital improvement program and rate structure.',
+  authority:'Citizens’ Water Advisory Committee acts as an advisory body on Water Capital Improvement Program planning and rate structure formulation to City Government. This notice is for its Finance Subcommittee, not a decision on the Desert Springs rezoning.',roles:{decides:'Not established by this notice. The notice lists discussion items, including Q1 FY27 Review and CAP Costs; it does not say who makes the final decision on either. It also does not establish a decision on flooding or the Desert Springs rezoning.',advises:'Citizens’ Water Advisory Committee advises City Government on water capital-improvement-program planning and rate structure formulation (official Clerk roster). This is its Finance Subcommittee.',accepts:'The notice publishes Jessica Rodriguez as meeting administrator and gives her email/phone for advance participation before 5 p.m. December 16, and says to use its meeting link. The agenda lists Call to the Audience at item 9, p. 2. It does not establish whether the administrator accepts written agenda comments or whether audience speakers may attend by Teams; the email is not represented as a filing channel.'},
+  publishedFor:'A Tucson Water finance, capital-planning, or rate concern. It is not a notice about any particular development or saguaro.',
+  at:'Thursday, December 17, 2026 · 2:00 p.m.',
+  where:'Tucson Water building, third-floor conference room, 310 W. Alameda St., Tucson, AZ 85701; doors open 30 minutes before. Notice also gives a Teams link.',
+  deadline:'5:00 p.m. Wednesday, December 16, 2026',
+  deadlineExact:'For participation in the upcoming meeting, contact Jessica Rodriguez or use the Teams link before the posted 5:00 p.m. Wednesday deadline. This is the notice’s advance-participation instruction, not a general deadline for every water concern.',
+  accessBasis:{kind:'notice-instruction',href:'cwacFinance',quote:'Please contact Jessica Rodriguez at jessica.rodriguez@tucsonaz.gov to participate in the upcoming meeting before 5:00 p.m. Wednesday, December 16, 2026, or use the link below.',url:sources.cwacFinance,page:1},
+  how:'Contact Jessica Rodriguez at Jessica.rodriguez@tucsonaz.gov or (520) 837-2105 to participate in the upcoming meeting before 5:00 p.m. Wednesday, December 16, 2026, or use the meeting link in the notice. The notice does not separately specify a written-comment submission email or a public-audience speaker limit; the email is published as the meeting-administrator participation contact.',
+  mode:'In person or Microsoft Teams',email:'Jessica.rodriguez@tucsonaz.gov',phone:'(520) 837-2105',
+  official:{label:'Official CWAC Finance Subcommittee notice, p. 1',href:'cwacFinance',url:sources.cwacFinance,page:1,excerpt:'to participate in the upcoming meeting before 5:00 p.m. Wednesday, December 16, 2026',published:'Meeting notice for December 17, 2026',verifiedOn:'2026-12-16'},
+  watch:'cwac',related:['cwac-policy','cwac-cancelled','cwac-main'],
+  evidence:'The Clerk-hosted CWAC current-agenda listing links a separate Finance Subcommittee notice for December 17 at 2:00 p.m. The notice p. 1 gives the participation contact and deadline and CAP-cost discussion. It is a public meeting with a published participation instruction, not a verified route to file a written comment on the agenda or to speak about saguaros.'
+ },
+ {
+  id:'cwac-main-watch',kind:'meeting-watch',status:'watch',checked:snapshot.checked,
+  body:'Citizens’ Water Advisory Committee',concern:'water',agendaItems:[{number:'6',text:'CAP Colorado River System Update',quote:'CAP Colorado River System Update',url:sources.cwacPrevious,page:1},{number:'8',text:'Water Offsets',url:sources.cwacPrevious,page:1},{number:'10',text:'Call to Audience',quote:'Call to Audience',url:sources.cwacPrevious,page:2}],
+  title:'The regular CWAC meeting is a separate meeting to watch',
+  matter:'The committee advises on Water Capital Improvement Program planning and rate structure formulation. Its main body meets separately from the Conservation & Policy and Finance subcommittees.',
+  authority:'Advisory to City Government on water capital planning and rates.',roles:{decides:'Not established as a final decision-maker by the roster; the committee advises City Government on water capital planning and rates.',advises:'Citizens’ Water Advisory Committee, a separate main committee from its Finance and Conservation & Policy subcommittees.',accepts:'No open main-committee intake is verified for the checked notices. The December 15 main meeting is canceled.'},
+  publishedFor:'Broad water planning and rate concerns; not a verified notice about a saguaro or a specific private development.',
+  at:'The official CWAC page says first Wednesday at 8:00 a.m.; individual agendas may differ. The linked December 2 meeting and December 15 Conservation & Policy meeting are past; the posted December 15 main meeting is canceled.',
+  where:'See a current main-body agenda. The page lists a hybrid format at Tucson Water, 310 W. Alameda St., third floor; the canceled December 15 notice also had a Teams option.',
+  how:'No open main-body meeting or written-comment window is verified from the listed notices. The December 15 cancellation and the past Conservation & Policy agenda are not open routes. Watch the official CWAC page for a new main meeting notice.',
+  watch:'cwac',related:['cwac-cancelled','cwac-policy','cwac-main'],
+  evidence:'The official CWAC roster page gives the remit and meeting cadence. The current agenda listing labels the December 15 CWAC agenda canceled, the Conservation & Policy agenda as a separate December 15 meeting, and the Finance Subcommittee notice as December 17. The main committee’s posted December 2 notice is past.'
+ },
+ {
+  id:'pc-cancel-121626',kind:'meeting-watch',status:'cancelled',checked:snapshot.checked,
+  body:'Planning Commission',concern:'housing',agendaItems:[],agendaNotPosted:true,agendaAbsence:'cancelled',title:'The latest posted Planning Commission meeting is canceled',
+  matter:'The Planning Commission advises Mayor and Council on adoption of long-range plans, policies, specific plans, and development regulations. It is a separate planning advisory body, not the Zoning Examiner or a specific development’s decision-maker by default.',
+  authority:'Advisory to Mayor and Council for long-range plans, policies, specific plans, and regulations affecting development.',roles:{decides:'The roster describes the Commission as advisory to Mayor and Council; no final decision on a particular concern is established by the cancellation notice.',advises:'Planning Commission advises Mayor and Council on long-range plans, policies, specific plans, and development regulations.',accepts:'The December 16 meeting is canceled. No open public-input channel is verified from that notice.'},
+  publishedFor:'Broader land-use or planning policy concerns. The posted cancellation is not a notice of a saguaro decision.',
+  at:'The December 16, 2026, 6:00 p.m. meeting was canceled. The notice says the next scheduled meeting is Wednesday, January 6, 2027.',
+  where:'The cancellation notice identifies a public meeting but gives no location; verify a future agenda before going.',
+  how:'The canceled meeting is not a comment opportunity. Watch the official Planning Commission page for the next agenda and its verified public-input instructions.',
+  watch:'pc',related:['pc-cancel'],
+  evidence:'Official Planning Commission page and the City-hosted December 16 cancellation notice. The page’s listed agenda is the canceled meeting; no future open route is inferred from the next scheduled date.'
+ },
+ {
+  id:'council-write-standing',kind:'written-guidance',status:'standing',checked:snapshot.checked,
+  body:'Mayor & Council',concern:'wildlife',agendaItems:[],
+  title:'Write to the Mayor and Council about a concern',
+  matter:'Residents can write to the Mayor and Council. Their office decides final rezoning recommendations and approves city policy, plans, and budgets. A written concern may address a specific proposal or broader city policy; the Clerk’s page says comments received are forwarded to the Mayor, Council, and City officials.',
+  authority:'Mayor and Council is the elected City legislative body. The Zoning Examiner FAQ p. 1 says it makes final rezoning decisions. This general writing route does not prove a Council vote is scheduled on a particular issue.',roles:{decides:'Mayor and Council is the elected legislative body; the FAQ p. 1 says it makes final rezoning decisions. No Council agenda item deciding this particular concern is verified.',advises:'No adviser is claimed for general Council feedback. Planning Commission and other boards advise Council on their assigned policy areas (official body pages); a general write does not route to them.',accepts:'The City Clerk’s participation guide p. 2 gives cityclerk@tucsonaz.gov and a USPS address for written feedback and says it is forwarded to Mayor and Council and City officials. This is a general writing channel, not a verified agenda item or a Council vote on the concern.'},
+  publishedFor:'Any City concern you want to put in front of the Mayor and Council, including saguaros, city vegetation policy, water, or development.',
+  at:'Written feedback channel; no public meeting or agenda item required to use the published Clerk email or mailing address.',
+  how:'Email cityclerk@tucsonaz.gov or mail City Clerk, PO Box 27210, Tucson, AZ 85726-7210. The Clerk’s Local Government page says written comments may be submitted prior to and during a meeting, and that the Mayor and Council often schedule public hearings and reserve Call to the Audience for public comments. Use this as a writing channel, not as a confirmed hearing slot. No general written-comment deadline is posted in the reviewed guidance.',
+  mode:'Email or USPS',email:snapshot.clerkEmail,
+  accessBasis:{kind:'clerk-written-guidance',href:'councilGuide',quote:'Email – provide written feedback to the Mayor and Council at cityclerk@tucsonaz.gov.',url:sources.councilGuide,page:2},
+  official:{label:'Official City Clerk guidance: City Clerk participation guide, p. 2',href:'councilGuide',url:sources.councilGuide,page:2,excerpt:'Email – provide written feedback to the Mayor and Council at cityclerk@tucsonaz.gov',published:'May 2024 guide; verified December 16, 2026',verifiedOn:'2026-12-16'},
+  watch:'council',related:['council-guide','council-public','council-agenda'],
+  evidence:'City Clerk participation guide p. 2 lists the email and postal options and says comments are forwarded. The City’s Local Government page under Participation by the Public describes the public comment process. The guide is standing guidance, not an agenda or a guarantee of a specific decision or deadline.'
+ },
+ {
+  id:'council-meeting-watch',kind:'meeting-watch',status:'cancelled',checked:snapshot.checked,
+  body:'Mayor & Council',concern:'wildlife',agendaItems:[],agendaNotPosted:true,agendaAbsence:'cancelled',title:'The only upcoming listed Council meeting is canceled',
+  matter:'Mayor and Council holds regular public meetings; a general concern can be raised in a public comment or hearing if the current agenda or procedural rules provide for it.',
+  authority:'Mayor and Council; public hearings and Call to the Audience are Council meeting opportunities, not automatically a vote on your particular concern.',roles:{decides:'Mayor and Council decides legislative matters, but no matching agenda item or vote on this concern is verified.',advises:'Not established for the canceled meeting.',accepts:'No public input is verified for this canceled meeting. The Clerk portal is the place to watch for a new agenda; use the separately listed standing written-feedback guidance if it fits.'},
+  publishedFor:'General civic concerns. No agenda item on saguaros, or a vote on Desert Springs, was verified.',
+  at:'Tuesday, January 5, 2027 · 5:30 p.m. listed; CANCELED for anticipated lack of quorum.',
+  where:'Mayor and Council Chambers, City Hall, 255 W. Alameda St. (the official notice; do not attend for the canceled meeting).',
+  how:'No speaking opportunity is verified for this canceled meeting. Watch the Clerk’s agenda portal for a new posted Council agenda. If a future agenda lists a relevant public hearing or Call to the Audience, check the instructions; the general Clerk writing route above does not require waiting for that meeting.',
+  watch:'clerkAgendas',related:['clerkCancelled','council-guide'],
+  evidence:'The official agenda portal lists the only upcoming meeting as CANCELLED; the official notice states anticipated lack of quorum. The City’s participation guide describes the normal in-person speaking process, but it does not revive the canceled meeting.'
+ }
+]);
+// Relevance is judged before access and before ranking. A broad remit, a
+// virtual-meeting link, or a budget acronym is not a match to a specific harm.
+// The checked agenda titles below are transcriptions of the City-hosted
+// notices in the dated sample. They are not a semantic search of every agenda.
+const relevanceCriteria = Object.freeze({
+ wildlife:{id:'wildlife',label:'saguaros, native plants, and vegetation',anchors:['saguaro','native plant','desert plant','wildlife habitat','native vegetation','plant list','vegetation'],exclude:['climate','sustainability','urban heat','tree','hazard']},
+ water:{id:'water',label:'flooding, drainage, or stormwater',anchors:['floodplain','floodway','flooding','stormwater','drainage','runoff'],exclude:['water rate','water rates','cap cost','cap costs','budget','water demand','water supply','water off set']},
+ climate:{id:'climate',label:'climate, energy, or sustainability policy',anchors:['climate','sustainability','energy collaboration','solar','resilien'],exclude:[]},
+ housing:{id:'housing',label:'housing development or neighborhood land use',anchors:['housing development','residential project','residential subdivision','rezoning','garage addition','affordable housing','new homes'],exclude:[]}
+});
+function relevanceCriteriaFor(o){
+ // The titles are source data on each opportunity. This function only
+ // selects the concern lens; it never decides that a body itself is relevant.
+ return relevanceCriteria[o.concern];
+}
+function relevanceFromAgenda(o){
+ const criterion=relevanceCriteriaFor(o);
+ if(!criterion)return {level:'general-feedback',label:'General feedback only',reason:'No specific concern-to-agenda match has been verified.',items:[]};
+ const items=[];
+ for(const item of o.agendaItems||[]){
+  const text=normalize(item.text);
+  const excluded=criterion.exclude.some(term=>text.includes(normalize(term)));
+  const matched=criterion.anchors.some(term=>text.includes(normalize(term)));
+  const direct=matched&&!excluded;
+  items.push({number:item.number,text:item.text,direct,excluded,matched,url:item.url||o.official.url,page:item.page||o.official.page,quote:item.quote||item.text});
+ }
+ const hits=items.filter(i=>i.direct);
+ const hitsForOther=items.filter(i=>i.matched&&i.excluded);
+ const broad=o.kind==='meeting-watch'&&o.agendaItems?.length===0&&(o.status==='watch'||o.agendaAbsence==='cancelled');
+ const label=hits.length?'Direct agenda match':broad?'Body relevant; no matching agenda item found':o.agendaItems?.length?'Body relevant; no matching agenda item found':'General feedback only';
+ const reason=hits.length?'A checked agenda item explicitly names the concern. This says the topic is on the agenda; it does not establish a proposed outcome or a vote on your particular situation.':broad?'The body’s official remit and meeting context relate to the concern, but no current agenda item was available to check. No matching item is verified.':o.agendaItems?.length?'The checked agenda items do not explicitly address this concern.'+(hitsForOther.length?' Related words in another item do not establish that connection.':''):'The official channel accepts general feedback; no particular agenda item is claimed.';
+ return {level:hits.length?'direct':broad?'body-only':o.agendaItems?.length?'no-item':'general-feedback',label,reason,items,hitsForOther};
+}
+function relevanceRank(r){
+ return {direct:0,'body-only':1,'no-item':2,'general-feedback':3}[r.level]??4;
+}
+function opportunityMatches(issue, location) {
+ const scope=geography(issue,location);
+ if(scope.state!=='covered')return {scope,matches:[],topics:[]};
+ const topics=matchedTopics(issue).map(t=>t.id);
+ const climate=/\bclimate\b|urban heat|sustainability/i.test(issue);
+ // Do not turn "water and flooding" into the separate wildlife lens just
+ // because the broader discovery vocabulary contains climate-related terms.
+ if(climate&&!topics.includes('wildlife'))topics.push('climate');
+ const broad=topics.includes('housing')&&normalize(issue).includes('development');
+ const matched=[];
+ for(const o of opportunities){
+  if(o.id==='cwac-main-watch'&&topics.includes('water')){const concern='water',r=relevanceFromAgenda({...o,concern});matched.push({...o,concern,relevance:r});continue;}
+  const concern=topics.find(t=>o.concern===t);
+  if(!concern)continue;
+  const r=relevanceFromAgenda({...o,concern});
+  const direct=r.level==='direct';
+  // A watch entry can still be relevant when the body is tied to the
+  // concern, but it is never promoted to a verified route for that reason.
+  const include=(o.id==='council-write-standing')||(direct&&['lac-121626','cwac-finance-121726'].includes(o.id))||(o.id==='pc-cancel-121626'&&['wildlife','housing'].includes(concern))||(o.id==='cces-retreat-121226'&&concern==='climate')||(o.body==='Mayor & Council'&&['wildlife','water','housing'].includes(concern))||(o.id==='cwac-main-watch'&&concern==='water');
+  if(include)matched.push({...o,concern,relevance:r});
+ }
+ return {scope,topics,matches:matched};
+}
+function opportunityIsVerified(o,today,data=discoverySources,available=sources) {
+ if(!isDate(today)||today!==data.checked||!available)return false;
+ const c=o.official;
+ // A meeting link or the mere existence of a meeting is not an access grant.
+ // For a posted opportunity, the specific statement that grants input must
+ // still resolve to the same official source and the same notice revision.
+ const access=o.accessBasis;
+ const validAccess=!!access&&available[access.href]===access.url&&!!c&&available[c.href]===c.url&&c.verifiedOn===data.checked&&(access.kind==='agenda-audience'?access.item==='5'&&!!access.quote:access.kind==='notice-instruction'?access.quote.startsWith('Please contact Jessica Rodriguez')&&access.quote.includes('to participate')&&access.quote.includes('or use the link below.'):access.kind==='clerk-written-guidance'?access.quote.includes('provide written feedback')&&access.quote.includes('cityclerk@tucsonaz.gov'):false);
+ if(o.status==='verified-live')return o.sourceStatus==='posted'&&validAccess&&(access.kind==='agenda-audience'||access.kind==='notice-instruction')&&!!o.how&&!!o.deadlineExact&&(o.deadline===null||!!o.deadline);
+ if(o.status==='standing')return o.kind==='written-guidance'&&validAccess&&access.kind==='clerk-written-guidance'&&!!o.how&&!!o.email;
+ return false;
+}
+function opportunityRank(o){return relevanceRank(o.relevance||{level:'general-feedback'});}
+function findOpportunities(issue, location, today, data=discoverySources, available=sources) {
+ const result=opportunityMatches(issue,location);
+ if(result.scope.state!=='covered'||!isDate(today)||!data||today!==data.checked||!available)return {...result,verified:[],watch:[],unavailable:true};
+ const live=[];const watch=[];
+ for(const o of result.matches){
+  if(opportunityIsVerified(o,today,data,available))live.push(o);else watch.push(o);
+ }
+ live.sort((a,b)=>opportunityRank(a)-opportunityRank(b));
+ watch.sort((a,b)=>opportunityRank(a)-opportunityRank(b));
+ return {...result,verified:live,watch};
+}
+// A participation contact or standing feedback channel is not an agenda worksheet.
+function agendaWorksheet(o){
+ const item=o.relevance?.items?.find(i=>i.direct);
+ if(o.kind!=='public-comment'||o.status!=='verified-live'||o.accessBasis?.kind!=='agenda-audience'||!item||!o.official?.url)return null;
+ return {body:o.body,reference:'Agenda item '+item.number+' · '+item.text,agenda:o.official.url,
+  format:'Speaking comment',how:o.how,caveat:o.deadlineExact,
+  opening:'Thank you, '+o.body+'. I’m commenting on agenda item '+item.number+', '+item.text+'.',
+  request:o.id==='lac-121626'?'What would you like the committee to recommend to Mayor and Council?':'What would you like this body to do within its role?'};
+}
+function caseWorksheet(p, process, route){
+ if(process.id!=='desert-rezoning'||route.basis!=='posted-hearing'||!['ze-speak','ze-write'].includes(route.id))return null;
+ const reference='TP-ENT-1026-00015 · '+p.decision;
+ return {body:process.body,reference,agenda:process.meeting.agenda,guide:route.citeUrl,
+  format:route.kind==='write'?'Written comment':'Speaking comment',how:route.how,
+  opening:route.kind==='write'?'Re: '+reference+'\n\nDear Zoning Examiner,':'Thank you, Zoning Examiner. I’m commenting on '+reference+'.',
+  request:'What would you like the Examiner to recommend to Mayor and Council?'};
+}
+function buildComment(model, values){
+ const parts=values.map(v=>v.trim());
+ if(parts.length!==3||parts.some(v=>!v))return '';
+ return [model.opening,...parts,'Thank you for considering my comment.'].join('\n\n');
+}
+if (typeof module !== 'undefined') module.exports={findRoutes,findDiscovery,findOpportunities,opportunityIsVerified,opportunityMatches,relevanceFromAgenda,opportunityRank,meetingRegistry,geography,matchedTopics,tucsonDate,hearingNotices,noticeMatches,sources,snapshot,normalize,developmentSample,discoverySources,opportunities,agendaWorksheet,caseWorksheet,buildComment};
+</script>
+<script>
+const target=document.getElementById('results'), issueInput=document.getElementById('issue'), locationInput=document.getElementById('location');
+const fmt=date=>new Intl.DateTimeFormat('en-US',{dateStyle:'full',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
+const el=(tag,text,attrs={})=>{const node=document.createElement(tag);if(text)node.textContent=text;for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;};
+const link=(url,label)=>el('a',label,{href:url});
+const add=(parent,...items)=>{for(const item of items){if(item!==null&&item!==undefined)parent.append(item);}return parent;};
+const para=(text,className)=>el('p',text,className?{class:className}:{});
+const span=text=>el('span',text);
+const list=(items,ordered=false)=>el(ordered?'ol':'ul',null,{class:'source-list'});
+function card(label,title,extra={}){const c=el('section',null,{class:'card',...extra});add(c,para(label,'label'),el('h2',title));return c;}
+function definition(d,term,value){add(d,el('dt',term),el('dd',value));}
+function noticeLinks(o){
+ const p=para(null,'meta');const c=o.official;
+ if(c){add(p,el('strong',c.label+'. '),link(c.url,c.published+', p. '+c.page+' (PDF)'),'.');}
+ if(o.watch)add(p,' ',link(sources[o.watch],o.watch==='clerkAgendas'?'Official City Clerk agenda portal':'Official '+o.body+' page to watch'),'.');
+ return p;
+}
+function roleList(o){
+ const roles=o.roles||{};
+ const d=el('dl');
+ definition(d,'Who decides',roles.decides||'Not established by the reviewed sources.');
+ definition(d,'Who advises',roles.advises||'Not established by the reviewed sources.');
+ definition(d,'Who accepts public input',roles.accepts||'Not established by the reviewed sources.');
+ return d;
+}
+function relevanceBlock(o){
+ const r=o.relevance;
+ const panel=el('div',null,{class:'panel'});panel.setAttribute('aria-label','Relevance check');
+ add(panel,para(r.label,'label relevance-'+r.level),el('h3','Why this result appears'));
+ add(panel,para(r.reason));
+ if(r.items.length){
+  const l=list();
+  for(const i of r.items){
+   const li=el('li',null);
+   add(li,el('strong','Agenda item '+i.number+' — '),span('“'+i.text+'”. '));
+   if(i.direct)add(li,el('strong','Matches the concern. '));
+   else if(/^Call to (the )?Audience/i.test(i.text))add(li,'This is the participation item, not evidence that the agenda topic matches the concern. ');
+   else if(i.excluded&&/cost|rate|budget|review/i.test(i.text))add(li,'The title concerns costs, rates, or budgeting; it does not establish a flooding, drainage, or stormwater connection. ');
+   else if(i.excluded)add(li,'Related words alone do not establish a match to this concern. ');
+   add(li,link(i.url,'Official notice, p. '+i.page));l.append(li);
+  }
+  add(panel,l);
+ }else if(r.level==='general-feedback'){
+  add(panel,para('No agenda item is claimed for this standing channel. Its official guidance is the basis for the general feedback label.','meta'));
+ }else{
+  add(panel,para('No matching agenda item is verified in the checked sources. A body’s general remit is not proof of an agenda match.','meta'));
+ }
+ add(panel,para('Who decides, who advises, and who accepts input','eyebrow'),roleList(o));
+ return panel;
+}
+function accessBlock(o){
+ const access=o.accessBasis;
+ const p=para(null,'meta');add(p,el('strong','Why participation is verified: '));
+ if(access.kind==='agenda-audience')add(p,span('The posted agenda itself includes item '+access.item+', “Call to the Audience (time permitting).” '),link(access.url,'Official agenda p. '+access.page),'. This is a limited public-audience item, not a Teams link standing alone.');
+ else if(access.kind==='notice-instruction')add(p,span('The notice itself instructs: “'+access.quote+'” '),link(access.url,'Official notice p. '+access.page),'. The link is part of that participation instruction; it is not the reason a meeting qualifies.');
+ else add(p,span('The official Clerk guide itself says: “'+access.quote+'” '),link(access.url,'Official guidance p. '+access.page),'. It is a standing written-feedback channel, not an agenda item.');
+ return p;
+}
+let worksheetId=0;
+function worksheetControl(model,replay){
+ const id='comment-worksheet-'+(++worksheetId);
+ const button=el('button',model.format==='Written comment'?'Draft a written comment':'Draft my comment',
+  {type:'button','aria-expanded':'false','aria-controls':id,'data-comment-trigger':''});
+ const panel=el('section',null,{id,class:'worksheet',hidden:'','aria-labelledby':id+'-title'});
+ const title=el('h3',model.format+' worksheet',{id:id+'-title',tabindex:'-1'});
+ add(panel,title,para(model.body+' · '+model.reference,'worksheet-context'),
+  para(replay?'Historical replay from December 16, 2026. Practice only. Not current instructions.':
+   'Based on the saved notice. Check the official source before participating.','notice caution'));
+ const context=para(null);add(context,link(model.agenda,'Official agenda'));
+ if(model.guide)add(context,' · ',link(model.guide,'Official participation guide'));
+ add(panel,context,para(model.how),model.caveat?para(model.caveat,'meta'):null,
+  para('Write in your own words. Your draft stays on this page and is not saved or sent. Avoid adding private details to a public comment.','meta'));
+ const prompts=[
+  ['Why does this matter to you?','Describe your connection to the issue without sharing private details.'],
+  ['What should this body know?','Share a specific observation, fact, or question.'],
+  [model.request,'Write a concrete request in a full sentence.']
+ ];
+ const fields=prompts.map(([label,hint],i)=>{
+  const key=id+'-field-'+i;
+  const input=el('textarea',null,{id:key,rows:'2',maxlength:'1500',placeholder:hint});
+  add(panel,el('label',label,{for:key}),input);return input;
+ });
+ const preview=el('textarea',null,{id:id+'-preview',readonly:'',rows:'5',placeholder:'Complete all three prompts to see your comment.'});
+ const copy=el('button','Copy comment',{type:'button',disabled:''});
+ const status=para(null,'meta');status.setAttribute('role','status');
+ const refresh=()=>{
+  preview.value=buildComment(model,fields.map(field=>field.value));
+  copy.disabled=!preview.value;status.textContent='';
+ };
+ for(const field of fields)field.addEventListener('input',refresh);
+ copy.addEventListener('click',async()=>{
+  if(!preview.value)return;
+  try{await navigator.clipboard.writeText(preview.value);status.textContent='Comment copied. Nothing was submitted.';}
+  catch{preview.focus();preview.select();status.textContent='Draft selected. Use your device’s Copy command.';}
+ });
+ button.addEventListener('click',()=>{
+  panel.hidden=!panel.hidden;
+  button.setAttribute('aria-expanded',String(!panel.hidden));
+  if(!panel.hidden)title.focus();
+ });
+ add(panel,el('label','Your comment preview',{for:id+'-preview'}),preview,copy,status);
+ return add(el('div',null),button,panel);
+}
+function verifiedCard(o,replay){
+ const spoken=o.kind==='public-comment', standing=o.status==='standing';
+ const c=card(standing?'Standing written feedback · no meeting needed':(spoken?'Posted public-audience item':'Public meeting · participation instruction verified'),'');
+ c.children[1].textContent=o.body;
+ add(c,el('h3',o.title),para('Dated snapshot: '+fmt(o.checked)+'.'));
+ const d=el('dl');definition(d,'What is being decided or discussed',o.matter);definition(d,'Who this is for',o.publishedFor);definition(d,standing?'When / how':'When',o.at);if(o.where)definition(d,'Where',o.where);
+ definition(d,standing?'Comment deadline':'Deadline / meeting time',o.deadline?o.deadline+' — '+o.deadlineExact:(standing?'No deadline is posted in the reviewed guidance.':o.deadlineExact));
+ definition(d,standing?'Write':'Speak / participate',o.how);definition(d,'Meeting format / written channel',o.mode);add(c,d);
+ if(o.email){const p=para(null);add(p,el('strong','Official contact: '),el('a',o.email,{href:'mailto:'+o.email}));if(o.phone)add(p,' · '+o.phone);add(c,p);}
+ const worksheet=agendaWorksheet(o);
+ if(worksheet)add(c,worksheetControl(worksheet,replay));
+ add(c,accessBlock(o),relevanceBlock(o),noticeLinks(o),para(o.evidence,'meta'));
+ return c;
+}
+function watchCard(o){
+ const c=card(o.status==='cancelled'?'Meeting notice · canceled':o.status==='past'?'Meeting record · past':o.status==='standing'?'Written channel':'Meeting listing · no open comment window yet',o.body);
+ add(c,el('h3',o.title),para(o.matter));
+ const d=el('dl');definition(d,'What is known',o.at);if(o.where)definition(d,'Location (if posted)',o.where);definition(d,'What to do',o.how);add(c,d,relevanceBlock(o),para(o.evidence,'meta'),noticeLinks(o));
+ return c;
+}
+function renderOpportunities(result,data,today,replay){
+ target.replaceChildren();
+ if(result.scope.state==='needs-location'){const c=card('Location needed','Where is your concern?');add(c,para('Enter a city, neighborhood, or address. The pilot checks whether that place is in its Tucson-area coverage; it does not need a case number.'));target.append(c);target.focus();return;}
+ if(result.scope.state==='outside'){const c=card('Outside this pilot’s coverage','This pilot does not cover that location.');add(c,para('No opportunities are shown for that place. This is not a complete search of the City of Tucson or nearby jurisdictions either.'));target.append(c);target.focus();return;}
+ if(result.unavailable){const c=card('Source unavailable','No public-input opportunity can be confirmed.');add(c,para('The saved official-source information is unavailable or incomplete, or the snapshot date is invalid. No opportunity is shown as open.'),para(null),link(sources.page,'Check the City’s official public-meeting sources'));target.append(c);target.focus();return;}
+ if(!result.topics.length){const c=card('No verified opportunity for this wording','We could not connect that concern to the saved public-input sample.');add(c,para('This is a small dated sample, not a complete list of public input. It can currently connect broad concerns about saguaros/native plants, water, housing development, and climate to relevant entries. Try one of the example concerns.'),para(null),link(sources.cityTools,'Official City research tools'));target.append(c);target.focus();return;}
+ const intro=card('Issue-first public input · '+fmt(data.checked),'Where to weigh in on: '+result.topics.map(t=>t==='climate'?'climate':discoverySources.topics.find(x=>x.id===t).label.toLowerCase()).join(', '));
+ add(intro,para('Start with the opportunities below. Each is published by an official City body or by the City Clerk. You do not need to know a case number to use them.'),para('“'+locationInput.value.trim()+'” is used to select Tucson-area coverage, not to claim that a public body is deciding about a specific parcel. Open opportunities come first; scheduled meetings without verified public input and canceled meetings are listed separately.'));
+ if(replay)add(intro,para('Historical replay · December 16, 2026. These are not current participation instructions.','notice caution'));
+ target.append(intro);
+ const live=result.verified.filter(o=>o.status!=='standing'),standing=result.verified.filter(o=>o.status==='standing');
+ add(intro,para('Each result is checked for relevance before ranking. “Direct agenda match” means a checked item explicitly addresses the concern. “Body relevant; no matching agenda item found” means the body’s role fits, but no matching item is verified. “General feedback only” means the channel accepts broad feedback without a verified agenda match. A Teams link or meeting listing alone is not a comment route.'));
+ if(live.length){
+  const h=card('Relevance before rank','Public meetings with verified input');
+  add(h,para('Direct agenda matches rank first. Body-only and no-item leads would follow, but are shown only when the notice independently verifies how to participate. No matching agenda item does not establish that the body will decide your concern.'));
+  target.append(h);for(const o of live)target.append(verifiedCard(o,replay));
+ }else{
+  const c=card('No open public-comment route verified','No matching dated public meeting or comment window is open in this sample.');
+  add(c,para('There may be a relevant body, but no checked agenda item matched the concern and no open route was verified. The separate “General feedback only” channel, if present, accepts broad feedback and is not a hearing on the concern. The leads below are not open comment opportunities.'));target.append(c);
+ }
+ if(standing.length){const h=card('General feedback only','Published written-feedback channel');add(h,para('This is standing guidance for writing to the elected officials who make City decisions. It is not an agenda match, a scheduled hearing, or a promise of a vote. It ranks below any directly matching agenda item.'));target.append(h);for(const o of standing)target.append(verifiedCard(o,replay));}
+ if(result.watch.length){const h=card('Watch these official sources','Body relevance checked; participation not verified');add(h,para('These entries are not verified open comment windows. A matching agenda item may not be posted or verified. A body’s subject area does not prove it is deciding your issue. No link to view or join is offered as a route to comment.'));target.append(h);for(const o of result.watch)target.append(watchCard(o));}
+ const also=card('What’s being proposed','Official development leads in the sample');
+ add(also,para('Proposal records are secondary leads here. They show how a concern can connect to a specific application or land-use decision; you do not need to start with them to find a way to weigh in.'));
+ const proposalResult=findDiscovery(issueInput.value,locationInput.value,today);
+ for(const p of proposalResult.proposals){
+  const data=developmentSample.find(x=>x.id===p.id);const details=el('details',null,{class:'details'});add(details,el('summary',data.proposal+' · '+data.decision+' · open proposal record'));
+  add(details,para(data.summary),para(data.status));
+  if(data.plant)add(details,para('Saguaros documented on site: '+data.plant.documented+'. Preservation, relocation, or removal outcome: '+data.plant.preservation+'. '+data.plant.basis));
+  for(const process of data.processes){const d=el('div',null,{class:'panel'});add(d,el('h3',process.body),para('Decision / remit: '+process.decision));for(const r of proposalResult.routes.filter(x=>x.proposal===p.id&&x.process===process.id)){const rr=para(null);add(rr,el('strong',r.kind==='speak'?'Verified route to speak: ':'Verified route to write: '),r.how+' ');if(r.email)add(rr,el('a',r.email,{href:'mailto:'+r.email}),'. ');add(rr,link(r.citeUrl,'Official source: '+r.cite),'.');add(d,rr);const worksheet=(phraseMatch(data.proposal,issueInput.value)||phraseMatch('TP-ENT-1026-00015',issueInput.value))?caseWorksheet(data,process,r):null;if(worksheet)add(d,worksheetControl(worksheet,replay));}if(!proposalResult.routes.some(x=>x.proposal===p.id&&x.process===process.id))add(d,para(process.statusNote||'No open comment window is verified for this process in the snapshot.','meta'));add(details,d);}
+  add(also,details);
+ }
+ target.append(also);target.focus();
+}
+function run(replay=false){
+ const today=replay?discoverySources.checked:tucsonDate();
+ renderOpportunities(findOpportunities(issueInput.value,locationInput.value,today),discoverySources,today,replay);
+}
+document.getElementById('worksheet-replay').addEventListener('click',()=>{
+ issueInput.value='Where can I weigh in on Tucson’s native plant list?';
+ locationInput.value='Tucson, AZ';run(true);
+});
+document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();run();});
+for(const button of document.querySelectorAll('.example[data-location]'))button.addEventListener('click',()=>{issueInput.value=button.textContent;locationInput.value=button.getAttribute('data-location');run();});
+</script>
+</html>
