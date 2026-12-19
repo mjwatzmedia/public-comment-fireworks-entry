@@ -28,6 +28,3 @@ The snapshot was read **December 16, 2026**; it does not confirm a meeting is op
 - **Separate prior project:** AI for Advocacy predates this work. It is a separate project and is not included in this repository. Its private repository and history are not included here.
 - **Built for the event:** The Public Comment prototype was developed during the December 2026 Fireworks Ultra-fast Buildathon with Codex assistance. The work included an issue-first Tucson civic guide, a dated official-source sample, relevance checks, and the Sonoran Desert interface. The snapshot also includes a local comment worksheet that drafts text from resident-written answers and copies it. It does not send comments, collect submissions, or claim to be a complete index of public input.
 
-## Submission boundaries
-
-This repository contains only the runnable prototype, its tests, and this guide. Keep credentials, private prompts, personal data, screenshots, logs, and unrelated work out of it. Check the contest dashboard for the current submission deadline and required artifacts.
