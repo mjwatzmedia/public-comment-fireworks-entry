@@ -1,30 +1,37 @@
-# Public Comment — Fireworks contest snapshot
+# Public Comment
 
-A self-contained, Sonoran-themed prototype. Start with a concern and a Tucson-area location; **no case number or address is required**. It is a small, hand-curated official-source sample, not a live citywide comment index.
+Public Comment helps Tucson residents find where to weigh in on an issue without already knowing a case number, address or government body. This Sonoran-themed prototype ranks relevant public-input opportunities using a curated sample of official records and offers an editable comment worksheet when a participation route is verified.
 
-## Run and test
+## Run the prototype
 
-1. Open `index.html` in a modern browser. No install, API key, or server is needed to run the saved sample.
-2. Run `node test.cjs`. The suite uses Node’s built-ins. It runs **209 existing cumulative checks + 15 worksheet checks**. The first 99 are also printed separately as part of the cumulative suite. The worksheet checks and one dedicated replay button support the practice demo; ordinary searches keep their separate date checks.
-3. Use **Try the December 16 worksheet replay**. It fills exactly `Where can I weigh in on Tucson’s native plant list?` with location `Tucson, AZ`. Nothing is sent. The replay is **dated local data, not live retrieval**.
+1. Open `index.html` in a modern browser. No installation, server or API key is required.
+2. Run `node test.cjs` to execute the automated logic tests: 209 cumulative checks (including the first 99 checks reported separately) plus 15 worksheet checks.
 
-## For judges
+## Walkthrough
 
-This repository is a self-contained local HTML app and test suite. There is no build step, server, account, or network dependency for the saved sample. Open `index.html`, use the replay button, and inspect the linked official sources.
+Click **Try the December 16 worksheet replay** to search:
 
-The demo is intentionally a **dated replay** from December 16, 2026. It does not claim that a meeting is currently open. The point is to show how a concern can be checked against a saved official notice, how relevance is labeled, and how a verified route leads to an optional local worksheet. Nothing is submitted.
+- Concern: `Where can I weigh in on Tucson’s native plant list?`
+- Location: `Tucson, AZ`
 
-## Demo cues and coverage
+The replay uses historical data from December 16, 2026, for demonstration only.
 
-- Point to the **Historical replay** warning and **Direct agenda match** on the Landscape Advisory Committee result. Its [official agenda, p. 1](https://assets.tucsonaz.gov/share/bcc/43655.pdf) lists item **3.A “Plant List + Memo to M&C — Discussion”** and, separately, item **5 “Call to the Audience (time permitting)”**. The meeting is listed for 3:30–5:00 p.m., in person or on Teams. The item is an advisory discussion, not a vote to remove or preserve saguaros on a parcel; no advance signup or written-comment route for it is verified. Point to the official agenda links and the **who decides / who advises / who accepts input** section.
-- Point to the **Mayor & Council standing written-feedback** card labeled **General feedback only**. It is a channel, not a hearing on the plant list. The only upcoming Council meeting in the saved sample is marked **canceled**, offers no worksheet, and is a notice to watch. The Clerk's portal is the place to check for a new agenda.
-- Select **Draft my comment** on the verified LAC agenda result to open the worksheet. Try editing an answer and copying again to verify that the clipboard follows your edits. Fill its three fields in your own words; the preview updates. **Copy comment** copies the assembled draft, including edits. The draft stays in page memory, is not saved, and nothing is submitted. **Drafts are optional**; the worksheet does not send or address a comment for you. A verified route opens it; a canceled meeting, view-only link, or standing feedback card does not.
-- For the proposal example, enter `I want to protect saguaros in Tucson` at `Tucson, AZ` and expand the Desert Springs proposal. The saved evidence says **Not verified** for saguaros documented on site and for a preservation/relocation/removal outcome. That does not mean no saguaros. **Not verified** is also the expected state for missing plant records; the generic Booher garage proposal has no plant record and makes no plant claim. A historical LAC plant-list match does not establish a parcel impact.
+1. **Direct agenda match:** The Landscape Advisory Committee's [official agenda (p. 1)](https://assets.tucsonaz.gov/share/bcc/43655.pdf) includes the plant-list discussion (item 3.A) and a separate call to the audience (item 5, time permitting). The result explains who decides, who advises and who accepts input. No advance sign-up or written-comment route is verified for that item.
+2. **General feedback only:** The standing Mayor & Council written-feedback channel is not a hearing on the plant list. The canceled Council meeting is a notice to watch, not a participation opportunity.
+3. **Draft my comment:** Open the worksheet on the verified agenda result, complete its three prompts and edit your answers. The preview updates as you type, and **Copy comment** copies your latest draft. Canceled, view-only or general-feedback results do not open the worksheet.
 
-The snapshot was read **December 16, 2026**; it does not confirm a meeting is open now. Normal search withholds the dated open routes after the snapshot; the explicitly labeled worksheet replay uses that dated sample for practice only. No background requests, analytics, accounts, cookies, storage, submissions, or messages are implemented. Official links open only when followed. Coverage is limited to the saved records in `index.html`: selected Tucson-area boards and commissions, Council, and two development leads. Jurisdictions outside the sample are not covered. A meeting or viewing link alone is not a comment route. CAP costs alone are not a flooding match. Desktop and mobile checks exercised the worksheet, editing, copying, and its negative cases. They are not a check of current meetings or other agencies’ agendas.
+For a second example, search `I want to protect saguaros in Tucson` and expand the Desert Springs proposal. A **Not verified** plant finding means evidence is missing; it does not mean there are no saguaros. The Booher garage proposal has no plant record, and the advisory plant-list discussion does not establish impacts at either parcel.
 
-## Project origin and scope
+## Scope and safeguards
 
-- **Separate prior project:** AI for Advocacy predates this work. It is a separate project and is not included in this repository. Its private repository and history are not included here.
-- **Built for the event:** The Public Comment prototype was developed during the December 2026 Fireworks Ultra-fast Buildathon with Codex assistance. The work included an issue-first Tucson civic guide, a dated official-source sample, relevance checks, and the Sonoran Desert interface. The snapshot also includes a local comment worksheet that drafts text from resident-written answers and copies it. It does not send comments, collect submissions, or claim to be a complete index of public input.
+- The prototype covers selected Tucson-area public bodies and two development leads, not a complete citywide index.
+- Ordinary searches use date checks to withhold expired opportunities. The explicitly labeled replay is not live retrieval or current participation guidance.
+- A meeting listing or viewing link is not sufficient evidence of a comment route. Likewise, CAP costs alone do not establish relevance to flooding.
+- Drafts stay in page memory. The app implements no accounts, analytics, cookies, persistent storage or automatic network requests; it does not submit comments. Official links open when followed.
+- Desktop and mobile checks covered opening, editing and copying the worksheet, including cases where it should not be available.
 
+## Project origin
+
+Developed during the December 2026 Fireworks Ultra-fast Buildathon with Codex assistance. The build includes the issue-first guide, official-source replay, relevance checks, Sonoran Desert interface and local worksheet. AI for Advocacy is separate prior work; its repository and history are not included.
+
+This README was streamlined after the buildathon. The [submitted snapshot](https://github.com/mjwatzmedia/public-comment-fireworks-entry/tree/3432aaefe0da10d48f610537c1dbc6d28fcabf34) remains unchanged.
